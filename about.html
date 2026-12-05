@@ -291,7 +291,6 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 <div class="wrap">
   <header class="top">
     <a class="brand" href="index.html"><img src="favicon.png" alt="" width="44" height="44"> Koko</a>
-    <span class="chip yellow" id="now-chip" title="Koko's sky follows your clock"><span id="now-text">Your sky</span></span>
   </header>
 
   <section class="hero" aria-label="Welcome">
@@ -425,10 +424,8 @@ const PALETTES = {
   twilight: { sky1: '#5f5592', sky2: '#bd879f', b: ['#7a68a6b3', '#c27e9aa0', '#6c68a0a0', '#a6779ca0', '#545f8ab3'], light: 1, stars: 0.65 },
 };
 const KEYS = [[0, 'night'], [4.5, 'night'], [6, 'dawn'], [8, 'morning'], [11, 'day'], [16.5, 'day'], [18.8, 'dusk'], [20, 'twilight'], [21.5, 'night'], [24, 'night']];
-const NAMES = { night: 'Night', dawn: 'Dawn', morning: 'Morning', day: 'Day', dusk: 'Sunset', twilight: 'Twilight' };
 const rgba = s => { const n = s.slice(1); return [0, 2, 4, 6].map(i => i < n.length ? parseInt(n.slice(i, i + 2), 16) : 255); };
 const mix = (a, b, t) => { const A = rgba(a), B = rgba(b), c = A.map((x, i) => x + (B[i] - x) * t); return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${(c[3] / 255).toFixed(3)})`; };
-const fmt = h => new Date(2000, 0, 1, Math.floor(h), Math.round((h % 1) * 60)).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 function setSky(hour) {
   let i = 0; while (KEYS[i + 1][0] < hour) i++;
@@ -440,7 +437,6 @@ function setSky(hour) {
   st.setProperty('--onsky', mix('#45372e', '#f6eedf', num('light')));
   st.setProperty('--onsky-muted', mix('#6e5848', '#ddd3ea', num('light')));
   st.setProperty('--stars', num('stars').toFixed(3));
-  return { name: NAMES[t < 0.5 ? a : b] };
 }
 function drawStars(svg) {
   const W = innerWidth, H = innerHeight;
@@ -457,10 +453,7 @@ function drawStars(svg) {
 }
 
 const nowHour = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
-function paintSky() {
-  const h = nowHour(), { name } = setSky(h);
-  document.getElementById('now-text').textContent = `${fmt(h)} · ${name}`;
-}
+function paintSky() { setSky(nowHour()); }
 paintSky();
 setInterval(paintSky, 60_000);
 const starSvg = document.querySelector('.sky-stars');
