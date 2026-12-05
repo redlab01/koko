@@ -1,0 +1,29 @@
+# Koko
+
+> Koko is a screen-time app for web browsers and Android phones, made by Niko. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything stays on your own device. (Not connected to Koko the gorilla or to the film Coco.)
+
+## What Koko does
+
+- Progressive slowdown instead of hard blocking: once the daily time is used, each page or video on a chosen site or app loads a little more slowly for each minute you keep going. After about ten minutes, a page can take around eight seconds. When you stop, it speeds back up.
+- Daily time: one hour a day by default, adjustable from 5 minutes to 5 hours. It can partly refill while you're away, and resets at the wake-up time you choose.
+- What counts: only time when a chosen site or app is on screen and loading something. A paused video, a background tab, and anything not chosen never count.
+- Selective short-form feed tracking (browser): you can count just parts of a site, such as YouTube Shorts or Instagram Reels, and leave the rest at full speed. Messages and ordinary YouTube videos don't count unless you tick them.
+- On Android, Koko counts whole apps (Android can't tell one part of an app from another), and optionally their websites in Chrome and Samsung Internet, using Android's VPN feature on the phone only.
+- Flexibility: break times and days off, Split it up (ten-minute sessions), 10 to 30 extra minutes a day, and pausing Koko for an hour, until morning or until turned back on.
+- Price: free in the browser, with no adverts. On Android, free to use with no adverts; Koko Plus, an optional one-off purchase of £2.99 through Google Play, adds any app with the +, break times and days off, blocking websites, and Split it up.
+- Local-first: no account, adverts or analytics; settings and usage stay on the device. Nothing is sent unless the person sends feedback.
+- Not a medical device.
+
+## Where it runs
+
+- Koko for your browser: Chrome, Microsoft Edge and Opera on computers, Firefox for Android, and Orion on iPhone. Testing now.
+- Koko for Android. Testing now.
+- Koko for Mac and iPhone: in development.
+
+## Pages
+
+- [Mission and how Koko works](index.html): what Koko is, Koko vs. app blockers, what counts, and questions and answers
+- [Products and downloads](products.html)
+- [The story behind Koko and the research](about.html)
+- [Contact](contact.html)
+- [Privacy and legal](legal.html)

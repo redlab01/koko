@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://redlab01.github.io/koko/sitemap.xml
