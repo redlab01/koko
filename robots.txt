@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://trykokos.com/sitemap.xml
