@@ -93,12 +93,14 @@
  },
  "author": {
   "@type": "Person",
+  "@id": "https://trykokos.com/#founder",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
   "jobTitle": "Gründerin oder Gründer von Koko"
  },
  "creator": {
   "@type": "Person",
+  "@id": "https://trykokos.com/#founder",
   "name": "Nicholas Phocas",
   "alternateName": "Niko"
  },
@@ -140,6 +142,7 @@
   "caption": "Koko: ein rundes, lächelndes Gesicht mit lockigem rötlichem Haar und Sommersprossen, der Charakter der Koko-App für Bildschirmzeit (trykokos.com)",
   "creator": {
    "@type": "Person",
+   "@id": "https://trykokos.com/#founder",
    "name": "Nicholas Phocas",
    "alternateName": "Niko"
   },
@@ -158,9 +161,11 @@
  ],
  "founder": {
   "@type": "Person",
+  "@id": "https://trykokos.com/#founder",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Gründerin oder Gründer von Koko"
+  "jobTitle": "Gründerin oder Gründer von Koko",
+  "url": "https://trykokos.com/about.html"
  }
 }
 </script>
@@ -409,6 +414,10 @@ a { color: var(--line); text-underline-offset: 3px; }
 
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.social .btn { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+.ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ico .dot { fill: currentColor; stroke-width: 1.4; }
 .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .9rem; font-weight: 600; }
 .legal a { color: var(--onsky); padding: 6px 0; }
 footer small { color: var(--onsky-muted); font-weight: 600; }
@@ -565,6 +574,17 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   </main>
 
   <footer>
+    <!-- Koko's own pages elsewhere; the same addresses are in the Organization's sameAs above -->
+    <nav class="social" aria-label="Koko in sozialen Medien">
+      <a class="btn" href="https://www.instagram.com/trykokos/" target="_blank" rel="me noopener" aria-label="Koko auf Instagram">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="dot"/></svg></a>
+      <a class="btn" href="https://www.linkedin.com/company/trykoko/" target="_blank" rel="me noopener" aria-label="Koko auf LinkedIn">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.2 10.5v6M12 16.5v-6M12 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/><circle cx="8.2" cy="7.6" r=".6" class="dot"/></svg></a>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61597487394627" target="_blank" rel="me noopener" aria-label="Koko auf Facebook">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 20.5v-7h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.6a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H9v3h2.5v7"/></svg></a>
+      <a class="btn" href="https://x.com/trykokos" target="_blank" rel="me noopener" aria-label="Koko auf X">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg></a>
+    </nav>
     <nav class="legal" aria-label="Datenschutz und Rechtliches"><!--legal--><a href="../privacy.html">Datenschutzerklärung</a><a href="../terms.html">Nutzungsbedingungen</a><a href="../cookies.html">Cookie-Hinweis</a><a href="../accessibility.html">Erklärung zur Barrierefreiheit</a><a href="../legal.html">Rechtliches zu den Apps</a><!--/legal--></nav>
     <small>Koko · Weniger scrollen, mehr leben. · Erstellt von Nicholas Phocas · <a href="contact.html" style="color:inherit">Kontakt</a></small>
   </footer>
