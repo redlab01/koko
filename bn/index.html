@@ -109,7 +109,10 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
   "সম্পূর্ণ ব্লক না করে ধীরে ধীরে গতি কমানো",
   "ডিফল্টভাবে দিনে এক ঘণ্টা, ৫ মিনিট থেকে ৫ ঘণ্টা পর্যন্ত পরিবর্তন করা যায়",
@@ -146,11 +149,12 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-bn.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -642,6 +656,36 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  ]
 }
 </script>
+
+      <div class="bridge onsky">
+        <h2>কোকো অ্যাপের ভেতরে</h2>
+        <p>আপনার ব্রাউজারে স্ক্রিন-টাইম অ্যাপ কোকোর আসল স্ক্রিনগুলো।</p>
+      </div>
+
+      <!-- Koko's screens: website/screens, written by tools/make_media.py from the Chrome Web Store screenshots.
+           Their names are in the sitemap too (tools/legal.py), so image search shows the app itself. -->
+      <div class="screens">
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-bar.jpg" alt="কোকো স্ক্রিন-টাইম অ্যাপ: আপনার দৈনিক সময়বার, যাতে ২৩ মিনিট বাকি আছে, এবং আজকের দিনে Instagram, YouTube ও TikTok-এ কাটানো সময়" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>আপনার দৈনিক সময়বার</h3><p>আজ আর কত সময় বাকি আছে এবং বাকি সময় কোথায় গেছে তা দেখুন।</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-slows-feeds.jpg" alt="কোকো স্ক্রিন-টাইম অ্যাপ: সময় শেষ, তাই ফিডের গতি কমে গেছে, প্রয়োজনে ১০ থেকে ৩০ মিনিট অতিরিক্ত সময় নেওয়ার সুযোগসহ" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>সময় শেষ? ফিডের গতি কমে যায়।</h3><p>কখনও কোনো ব্লক করা হয় না। প্রয়োজন হলে ১০ থেকে ৩০ মিনিট বাড়িয়ে নিন।</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-instagram-youtube-tiktok.jpg" alt="কোকো স্ক্রিন-টাইম অ্যাপ: Instagram, YouTube ও TikTok-এর কোন অংশগুলোর গতি কমবে তা বেছে নিন, যেমন Reels এবং Shorts" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>শুধু যেসব অংশ আপনাকে আটকে রাখে</h3><p>Reels এবং Shorts-এর গতি কমতে পারে, অথচ মেসেজ ও পড়াশোনার ভিডিওগুলো স্বাভাবিক গতিতে চলতে থাকে।</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-design-your-koko.jpg" alt="কোকো স্ক্রিন-টাইম অ্যাপ: ১৯ ধরনের চুল, চুলের রং, ত্বকের রং ও চশমা দিয়ে নিজের কোকো তৈরি করুন" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>নিজের মতো করে কোকো তৈরি করুন</h3><p>১৯টি চুলের স্টাইল, চুলের রং, ত্বকের রং, চশমা এবং আরও অনেক কিছু।</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-time-settings.jpg" alt="কোকো স্ক্রিন-টাইম অ্যাপের সেটিংস: দৈনিক সময়, ঘুম থেকে ওঠার সময়, ঘুমানোর সময়, বিরতির সময় এবং ছুটির দিন" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>আপনার সারাদিনের রুটিন অনুযায়ী তৈরি</h3><p>৫ মিনিট থেকে ৫ ঘণ্টা পর্যন্ত দৈনিক সময়, ঘুমানোর সময়, বিরতির সময় এবং ছুটির দিন।</p></figcaption>
+        </figure>
+      </div>
 
       <div class="pillars">
         <div class="card">

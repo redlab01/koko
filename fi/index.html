@@ -69,7 +69,7 @@
 <meta property="og:image" content="https://trykokos.com/share/koko-screen-time-app-fi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Koko, the screen-time app: Less scrolling. More living.">
+<meta property="og:image:alt" content="Koko, ruutuaikaohjelma: Vähemmän selaamista, enemmän elämää.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trykokos.com/share/koko-screen-time-app-fi.png">
 <link rel="icon" href="../favicon.png">
@@ -83,7 +83,7 @@
   "Koko screen time",
   "Koko app"
  ],
- "description": "Koko is a screen-time app for web browsers and Android phones. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything is kept on your own device.",
+ "description": "Koko on ruutuaikaohjelma verkkoselaimille ja Android-puhelimille. Sivustojen ja sovellusten estämisen sijaan se hidastaa valitsemiasi sivuja vähitellen, kun päivittäinen aikasi on käytetty, ja nopeuttaa niitä taas, kun lopetat. Kaikki pysyy omalla laitteellasi.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
  "offers": {
@@ -95,7 +95,7 @@
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Kokon perustaja"
  },
  "creator": {
   "@type": "Person",
@@ -109,13 +109,16 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
-  "Progressive slowdown instead of hard blocking",
-  "One hour a day by default, adjustable from 5 minutes to 5 hours",
-  "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only",
-  "Local-first: settings and usage stay on the device",
-  "No account, adverts or analytics"
+  "Asteittainen hidastus kovan eston sijaan",
+  "Oletuksena yksi tunti päivässä, säädettävissä 5 minuutista 5 tuntiin",
+  "Valikoiva lyhytvideoiden seuranta, kuten vain YouTube Shorts tai Instagram Reels",
+  "Paikallisuus ensin: asetukset ja käyttö pysyvät laitteella",
+  "Ei tiliä, mainoksia tai analytiikkaa"
  ]
 }
 </script>
@@ -134,7 +137,7 @@
   "width": 1024,
   "height": 1024,
   "name": "Koko, the mascot of the Koko screen-time app",
-  "caption": "Koko: a round, smiling face with curly ginger hair and freckles, the character of the Koko screen-time app (trykokos.com)",
+  "caption": "Koko: pyöreä, hymyilevä naama, jolla on kiharat punaiset hiukset ja pisamoita. Koko-ruutuaikaohjelman hahmo (trykokos.com)",
   "creator": {
    "@type": "Person",
    "name": "Nicholas Phocas",
@@ -146,17 +149,18 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-fi.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Kokon perustaja"
  }
 }
 </script>
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -599,8 +613,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  "@graph": [
   {
    "@type": "VideoObject",
-   "name": "Time's up: how Koko slows your feeds",
-   "description": "You open Instagram for 5 minutes. Koko, the screen-time app, gives your feeds a daily bar, and when it's used up they slow down, gently. Never a lockout.",
+   "name": "Aika loppui: miten Koko hidastaa syötteitäsi",
+   "description": "Avaat Instagramin 5 minuutiksi. Koko, ruutuaikaohjelma, antaa syötteillesi päivittäisen palkin, ja kun se on käytetty, ne hidastuvat lempeästi. Ei koskaan lukitusta ulos.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-times-up.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-times-up.mp4",
    "uploadDate": "2026-12-08",
@@ -613,8 +627,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Stop deleting Instagram: Koko slows only the endless scroll",
-   "description": "Pick the parts of Instagram, YouTube and TikTok that pull you in. Messages and study videos stay fast; only the endless scroll slows down. Koko, the screen-time app.",
+   "name": "Lopeta Instagramin poistaminen: Koko hidastaa vain loputonta selausta",
+   "description": "Valitse Instagramin, Youtuben ja TikTokin osat, jotka vetävät puoleensa. Viestit ja opiskeluvideot pysyvät nopeina, vain loputon selaus hidastuu. Koko, ruutuaikaohjelma.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.mp4",
    "uploadDate": "2026-12-08",
@@ -627,8 +641,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Meet Koko, the screen-time app",
-   "description": "Meet Koko: make Koko yours with 19 hairstyles, skin tones and glasses, set a bedtime, and fit Koko around your day, from 5 minutes to 5 hours.",
+   "name": "Tapaa Koko, ruutuaikaohjelma",
+   "description": "Tapaa Koko: tee Kokosta omaltasi 19 hiustyylin, ihonvärin ja silmälasin avulla, aseta nukkumaanmenoaika ja sovita Koko päivääsi 5 minuutista 5 tuntiin.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-meet-koko.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-meet-koko.mp4",
    "uploadDate": "2026-12-08",
@@ -642,6 +656,36 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  ]
 }
 </script>
+
+      <div class="bridge onsky">
+        <h2>Koko-sovelluksen sisällä</h2>
+        <p>Ruutuaikaohjelma Kokon todelliset näkymät selaimessasi.</p>
+      </div>
+
+      <!-- Koko's screens: website/screens, written by tools/make_media.py from the Chrome Web Store screenshots.
+           Their names are in the sitemap too (tools/legal.py), so image search shows the app itself. -->
+      <div class="screens">
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-bar.jpg" alt="Ruutuaikaohjelma Koko: päivittäinen palkkisi, jossa on 23 minuuttia jäljellä, sekä tämän päivän aika Instagramissa, Youtubessa ja TikTokissa" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Päivittäinen palkkisi</h3><p>Katso, kuinka paljon aikaa on tänään jäljellä ja mihin loppu kului.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-slows-feeds.jpg" alt="Ruutuaikaohjelma Koko: aika loppui, joten syötteet hidastuvat. Tarjolla on 10–30 minuuttia lisäaikaa, jos tarvitset sitä" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Aika loppuiko? Syötteet hidastuvat.</h3><p>Ei koskaan lukituksia. Ota 10–30 minuuttia lisää, kun sitä tarvitset.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-instagram-youtube-tiktok.jpg" alt="Ruutuaikaohjelma Koko: valitse, mitkä Instagramin, YouTuben ja TikTokin osat hidastuvat, kuten Reels ja Shorts" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Vain sinua koukuttavat osat</h3><p>Reels ja Shorts voivat hidastua, vaikka viestit ja opiskeluvideot pysyvät nopeina.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-design-your-koko.jpg" alt="Ruutuaikaohjelma Koko: suunnittele oma Koko – 19 hiustyyliä, hiusväriä, ihonsävyä ja silmälasit" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Tee Kokosta omasi</h3><p>19 hiustyyliä, hiusväriä, ihonsävyä, silmälasit ja paljon muuta.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-time-settings.jpg" alt="Ruutuaikaohjelma Kokon asetukset: päivittäinen aika, heräämisaika, nukkumaanmenoaika, taukoajat ja vapaapäivät" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Räätälöity päivääsi varten</h3><p>Päivittäinen aika 5 minuutista 5 tuntiin, nukkumaanmenoaika, taukoajat ja vapaapäivät.</p></figcaption>
+        </figure>
+      </div>
 
       <div class="pillars">
         <div class="card">
@@ -744,8 +788,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   </main>
 
   <footer>
-    <nav class="legal" aria-label="Tietosuoja ja käyttöehdot"><!--legal--><a href="../privacy.html">Tietosuojaseloste</a><a href="../terms.html">Käyttöehdot</a><a href="../cookies.html">Cookies notice</a><a href="../accessibility.html">Accessibility statement</a><a href="../legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by Nicholas Phocas · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <nav class="legal" aria-label="Tietosuoja ja käyttöehdot"><!--legal--><a href="../privacy.html">Tietosuojaseloste</a><a href="../terms.html">Käyttöehdot</a><a href="../cookies.html">Evästekäytäntö</a><a href="../accessibility.html">Saavutettavuusseloste</a><a href="../legal.html">Sovellusten käyttöehdot</a><!--/legal--></nav>
+    <small>Koko · Vähemmän selaamista, enemmän elämää. · Tekijä Nicholas Phocas · <a href="contact.html" style="color:inherit">Ota yhteyttä</a></small>
   </footer>
 </div>
 
@@ -754,19 +798,19 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 <script type="application/json" id="site-words">
 {
  "hello": [
-  "Hi, I'm Koko! Welcome in.",
-  "I won't ever block you. I just slow things down a little.",
-  "Less scrolling. More living.",
-  "Fancy looking out of the window for a bit?",
-  "Everything stays on your own device.",
-  "Your hour is yours. Use it however you like."
+  "Hei, tässä on Koko! Tervetuloa.",
+  "En sulje sinua koskaan ulos. Hidastan vain asioita hieman.",
+  "Vähemmän selaamista. Enemmän elämää.",
+  "Haluatko katsella hetken ulos ikkunasta?",
+  "Kaikki pysyy omalla laitteellasi.",
+  "Tuntisi on sinun. Käytä se miten haluat."
  ],
- "copied": "Copied!",
- "select_it": "Select it above",
- "which_koko": "Which Koko",
- "sent_from": "Sent from Koko's website",
- "share_title": "Less scrolling. More living.",
- "share_text": "The screen-time app that slows endless scrolling instead of blocking it. No account; everything stays on your device."
+ "copied": "Kopioitu!",
+ "select_it": "Valitse se yläpuolelta",
+ "which_koko": "Mikä Koko",
+ "sent_from": "Lähetetty Kokon verkkosivustolta",
+ "share_title": "Vähemmän selaamista. Enemmän elämää.",
+ "share_text": "Ruutuaikasovellus, joka hidastaa loputonta selaamista sen estämisen sijaan. Ei tiliä; kaikki pysyy laitteellasi."
 }
 </script>
 <script>

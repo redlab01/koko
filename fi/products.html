@@ -69,7 +69,7 @@
 <meta property="og:image" content="https://trykokos.com/share/koko-screen-time-app-fi.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Koko, the screen-time app: Less scrolling. More living.">
+<meta property="og:image:alt" content="Koko, ruutuaikaohjelma: Vähemmän selaamista, enemmän elämää.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trykokos.com/share/koko-screen-time-app-fi.png">
 <link rel="icon" href="../favicon.png">
@@ -83,7 +83,7 @@
   "Koko screen time",
   "Koko app"
  ],
- "description": "Koko is a screen-time app for web browsers and Android phones. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything is kept on your own device.",
+ "description": "Koko on ruutuaikaohjelma verkkoselaimille ja Android-puhelimille. Sivustojen ja sovellusten estämisen sijaan se hidastaa valitsemiasi sivuja vähitellen, kun päivittäinen aikasi on käytetty, ja nopeuttaa niitä taas, kun lopetat. Kaikki pysyy omalla laitteellasi.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
  "offers": {
@@ -95,7 +95,7 @@
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Kokon perustaja"
  },
  "creator": {
   "@type": "Person",
@@ -109,13 +109,16 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
-  "Progressive slowdown instead of hard blocking",
-  "One hour a day by default, adjustable from 5 minutes to 5 hours",
-  "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only",
-  "Local-first: settings and usage stay on the device",
-  "No account, adverts or analytics"
+  "Asteittainen hidastus kovan eston sijaan",
+  "Oletuksena yksi tunti päivässä, säädettävissä 5 minuutista 5 tuntiin",
+  "Valikoiva lyhytvideoiden seuranta, kuten vain YouTube Shorts tai Instagram Reels",
+  "Paikallisuus ensin: asetukset ja käyttö pysyvät laitteella",
+  "Ei tiliä, mainoksia tai analytiikkaa"
  ]
 }
 </script>
@@ -134,7 +137,7 @@
   "width": 1024,
   "height": 1024,
   "name": "Koko, the mascot of the Koko screen-time app",
-  "caption": "Koko: a round, smiling face with curly ginger hair and freckles, the character of the Koko screen-time app (trykokos.com)",
+  "caption": "Koko: pyöreä, hymyilevä naama, jolla on kiharat punaiset hiukset ja pisamoita. Koko-ruutuaikaohjelman hahmo (trykokos.com)",
   "creator": {
    "@type": "Person",
    "name": "Nicholas Phocas",
@@ -146,17 +149,18 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-fi.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Kokon perustaja"
  }
 }
 </script>
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -518,41 +532,41 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <p>Puhelimessa Koko valvoo kokonaisia sovelluksia, koska Android ei erota sovelluksen osia toisistaan. Kun "Myös niiden verkkosivustot" on päällä, samojen sovellusten verkkosivustot lasketaan mukaan ja ne hidastuvat myös Chromessa ja Samsung Internetissä.</p>
         <ul>
           <li>Tuntiasi käytetään vain silloin, kun valittu sovellus on näytöllä ja lataa jotain.</li>
-          <li>When it's gone, the app's new requests are held back a little longer each minute you carry on. After about ten minutes, loading something can take around eight seconds.</li>
-          <li>Koko uses Android's VPN feature only to slow your chosen apps on the phone itself. Your data doesn't go to any server.</li>
-          <li>Koko never blocks your apps. The only things it ever blocks are websites you ask it to.</li>
+          <li>Kun aika on loppu, sovelluksen uusia pyyntöjä viivytetään hieman enemmän jokaista jatkettua minuuttia kohti. Noin kymmenen minuutin jälkeen sivun lataaminen voi kestää noin kahdeksan sekuntia.</li>
+          <li>Koko käyttää Androidin VPN-toimintoa vain valitsemiesi puhelimen sovelluksien hidastamiseen. Tietosi eivät lähde minnekään palvelimelle.</li>
+          <li>Koko ei koskaan estä sovelluksiasi. Ainoat asiat, joita se koskaan estää, ovat verkkosivustot, jotka itse pyydät sitä estämään.</li>
         </ul>
 
       </div>
 
       <div class="card">
-        <h2>How Koko works, everywhere</h2>
+        <h2>Miten Koko toimii, kaikkialla</h2>
         <ol class="steps">
-          <li><b>Pick what to look after</b>Choose the sites or apps where you lose the most time.</li>
-          <li><b>Use your hour</b>Everything runs at full speed while you have time left. The bar shows how much.</li>
-          <li><b>Feel it slow</b>When the bar is empty, loading gets a little slower for each minute you keep going.</li>
-          <li><b>Stop, and it's back</b>Step away and things speed up again. The bar slowly refills, too.</li>
+          <li><b>Valitse suojattavat kohteet</b>Valitse sivustot tai sovellukset, joissa hukkaat eniten aikaa.</li>
+          <li><b>Käytä tuntisi</b>Kaikki toimii täydellä teholla niin kauan kuin aikaa riittää. Palkki näyttää, kuinka paljon.</li>
+          <li><b>Tunne hidastuminen</b>Kun palkki on tyhjä, lataaminen hidastuu hieman jokaista jatkamaasi minuuttia kohti.</li>
+          <li><b>Pysähdy, niin se palaa</b>Ota etäisyttä, ja meno nopeutuu taas. Palkki täyttyy myös hiljalleen uudelleen.</li>
         </ol>
       </div>
 
       <div class="card">
-        <h2>Built around your day</h2>
-        <p>Koko isn't meant to control every minute of your life.</p>
+        <h2>Räätälöity päivääsi varten</h2>
+        <p>Koko ei ole täällä hallitakseen elämäsi jokaista minuuttia.</p>
         <ul class="hopes five" style="margin-top:16px">
-          <li><b>Breaks and days off</b>Set times and days when Koko switches itself off.</li>
-          <li><b>A fresh start each morning</b>Your hour comes back at the wake-up time you choose.</li>
-          <li><b>Split it up</b>Take your hour as ten-minute sessions, with a rest in between.</li>
-          <li><b>A little extra</b>Give yourself 10, 15, 20 or 30 more minutes, up to 30 a day.</li>
-          <li><b>Pause Koko</b>For an hour, until tomorrow, or until you turn it back on.</li>
+          <li><b>Tauot ja vapaapäivät</b>Aseta ajat ja päivät, jolloin Koko kytkeytyy pois päältä.</li>
+          <li><b>Uusi alku joka aamu</b>Tuntisi palaa valitsemanasi heräämisaikana.</li>
+          <li><b>Jaa osiin</b>Käytä tuntisi kymmenen minuutin pätkissä niin, että välissä on lepohetki.</li>
+          <li><b>Hieman lisäaikaa</b>Anna itsellesi 10, 15, 20 tai 30 minuuttia lisää, enintään 30 minuuttia päivässä.</li>
+          <li><b>Keskeytä Koko</b>Tunniksi, huomiseen asti tai kunnes kytket sen takaisin päälle.</li>
         </ul>
-        <p class="note" style="margin-top:18px">The goal isn't perfection. It's something that works with your life.</p>
+        <p class="note" style="margin-top:18px">Tavoite ei ole täydellisyys. Vaan jotain, mikä toimii elämäsi ehdoilla.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <nav class="legal" aria-label="Tietosuoja ja käyttöehdot"><!--legal--><a href="../privacy.html">Tietosuojaseloste</a><a href="../terms.html">Käyttöehdot</a><a href="../cookies.html">Cookies notice</a><a href="../accessibility.html">Accessibility statement</a><a href="../legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by Nicholas Phocas · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <nav class="legal" aria-label="Tietosuoja ja käyttöehdot"><!--legal--><a href="../privacy.html">Tietosuojaseloste</a><a href="../terms.html">Käyttöehdot</a><a href="../cookies.html">Evästekäytäntö</a><a href="../accessibility.html">Saavutettavuusseloste</a><a href="../legal.html">Sovellusten käyttöehdot</a><!--/legal--></nav>
+    <small>Koko · Vähemmän selaamista, enemmän elämää. · Tekijä Nicholas Phocas · <a href="contact.html" style="color:inherit">Ota yhteyttä</a></small>
   </footer>
 </div>
 
@@ -561,19 +575,19 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 <script type="application/json" id="site-words">
 {
  "hello": [
-  "Hi, I'm Koko! Welcome in.",
-  "I won't ever block you. I just slow things down a little.",
-  "Less scrolling. More living.",
-  "Fancy looking out of the window for a bit?",
-  "Everything stays on your own device.",
-  "Your hour is yours. Use it however you like."
+  "Hei, tässä on Koko! Tervetuloa.",
+  "En sulje sinua koskaan ulos. Hidastan vain asioita hieman.",
+  "Vähemmän selaamista. Enemmän elämää.",
+  "Haluatko katsella hetken ulos ikkunasta?",
+  "Kaikki pysyy omalla laitteellasi.",
+  "Tuntisi on sinun. Käytä se miten haluat."
  ],
- "copied": "Copied!",
- "select_it": "Select it above",
- "which_koko": "Which Koko",
- "sent_from": "Sent from Koko's website",
- "share_title": "Less scrolling. More living.",
- "share_text": "The screen-time app that slows endless scrolling instead of blocking it. No account; everything stays on your device."
+ "copied": "Kopioitu!",
+ "select_it": "Valitse se yläpuolelta",
+ "which_koko": "Mikä Koko",
+ "sent_from": "Lähetetty Kokon verkkosivustolta",
+ "share_title": "Vähemmän selaamista. Enemmän elämää.",
+ "share_text": "Ruutuaikasovellus, joka hidastaa loputonta selaamista sen estämisen sijaan. Ei tiliä; kaikki pysyy laitteellasi."
 }
 </script>
 <script>

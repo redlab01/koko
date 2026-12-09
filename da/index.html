@@ -69,7 +69,7 @@
 <meta property="og:image" content="https://trykokos.com/share/koko-screen-time-app-da.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Koko, the screen-time app: Less scrolling. More living.">
+<meta property="og:image:alt" content="Koko, skærmtid-appen: Mindre scrolling, mere liv.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trykokos.com/share/koko-screen-time-app-da.png">
 <link rel="icon" href="../favicon.png">
@@ -83,7 +83,7 @@
   "Koko screen time",
   "Koko app"
  ],
- "description": "Koko is a screen-time app for web browsers and Android phones. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything is kept on your own device.",
+ "description": "Koko er en skærmtid-app til webbrowsere og Android-telefoner. I stedet for at blokere websites og apps gør den dem, du vælger, langsommere trin for trin, når din daglige tid er brugt, og hurtigere igen, når du stopper. Alt bliver på din egen enhed.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
  "offers": {
@@ -95,7 +95,7 @@
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Grundlægger af Koko"
  },
  "creator": {
   "@type": "Person",
@@ -109,13 +109,16 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
-  "Progressive slowdown instead of hard blocking",
-  "One hour a day by default, adjustable from 5 minutes to 5 hours",
-  "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only",
-  "Local-first: settings and usage stay on the device",
-  "No account, adverts or analytics"
+  "Gradvis opbremsning i stedet for hård blokering",
+  "En time om dagen som standard, kan indstilles fra 5 minutter til 5 timer",
+  "Selektiv sporing af kort-form-feeds som fx kun YouTube Shorts eller Instagram Reels",
+  "Lokal-først: indstillinger og forbrug bliver på enheden",
+  "Ingen konto, reklamer eller analyse"
  ]
 }
 </script>
@@ -134,7 +137,7 @@
   "width": 1024,
   "height": 1024,
   "name": "Koko, the mascot of the Koko screen-time app",
-  "caption": "Koko: a round, smiling face with curly ginger hair and freckles, the character of the Koko screen-time app (trykokos.com)",
+  "caption": "Koko: et rundt, smilende ansigt med krøllet rødt hår og fregner, figuren fra skærmtid-appen Koko (trykokos.com)",
   "creator": {
    "@type": "Person",
    "name": "Nicholas Phocas",
@@ -146,17 +149,18 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-da.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Grundlægger af Koko"
  }
 }
 </script>
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -426,82 +440,82 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  "mainEntity": [
   {
    "@type": "Question",
-   "name": "What is Koko?",
+   "name": "Hvad er Koko?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Koko is a screen-time app for web browsers (Chrome, Edge and Opera on computers, Firefox for Android, and Orion on iPhone) and for Android phones. It slows down the sites and apps you choose once your daily time is used, instead of blocking them."
+    "text": "Koko er en skærmtid-app til webbrowsere (Chrome, Edge og Opera på computere, Firefox til Android og Orion på iPhone) og til Android-telefoner. Den gør de websteder og apps, du vælger, langsommere, når din daglige tid er brugt, i stedet for at blokere dem."
    }
   },
   {
    "@type": "Question",
-   "name": "How is Koko different from an app blocker?",
+   "name": "Hvordan adskiller Koko sig fra en app-blokering?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "An app blocker locks an app when your time is up. Koko never locks anything. It adds short delays to loading that grow the longer you keep scrolling, so after about ten minutes a page can take around eight seconds. When you stop, the delays fade and everything runs at full speed again."
+    "text": "En app-blokering låser en app, når din tid er gået. Koko låser aldrig noget. Den tilføjer korte forsinkelser til indlæringen, som vokser, jo længere du scroller, så efter cirka ti minutter kan en side tage omkring otte sekunder. Når du stopper, forsvinder forsinkelserne, og alt kører med fuld fart igen."
    }
   },
   {
    "@type": "Question",
-   "name": "Which sites and apps can Koko slow down?",
+   "name": "Hvilke websteder og apps kan Koko gøre langsommere?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "In your browser: Instagram, YouTube, TikTok, Facebook, X and Reddit, plus any site you add, and you can choose just parts of them, such as YouTube Shorts or Instagram Reels. On Android: the apps you choose, and if you like, their websites in Chrome and Samsung Internet."
+    "text": "I din browser: Instagram, YouTube, TikTok, Facebook, X og Reddit samt ethvert websted, du tilføjer, og du kan vælge blot dele af dem, såsom YouTube Shorts eller Instagram Reels. På Android: de apps du vælger, og hvis du vil, deres websteder i Chrome og Samsung Internet."
    }
   },
   {
    "@type": "Question",
-   "name": "What counts towards my daily time?",
+   "name": "Hvad tæller med i min daglige tid?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Only time when a site or app you chose is on screen and loading something, such as a feed you're scrolling or a video that's playing. A paused video, a page left open in another tab, and anything you didn't choose never count."
+    "text": "Kun tid, hvor et websted eller en app, du har valgt, er på skærmen og indlæser noget, såsom et feed, du scroller i, eller en video, der afspilles. En pausevideo, en side efterladt åben i en anden fane og alt det, du ikke valgte, tæller aldrig med."
    }
   },
   {
    "@type": "Question",
-   "name": "How much time do I get?",
+   "name": "Hvor meget tid får jeg?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "One hour a day to start with. You can change it to anything from 5 minutes to 5 hours, and when it runs out it can partly refill while you're away."
+    "text": "En time om dagen til at starte med. Du kan ændre den til alt fra 5 minutter til 5 timer, og når den er brugt op, kan den delvist fyldes op igen, mens du er væk."
    }
   },
   {
    "@type": "Question",
-   "name": "Does Koko collect my data?",
+   "name": "Indsamler Koko mine data?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Koko has no account, adverts or analytics. Your settings and your time stay on your own device, and nothing is sent anywhere unless you choose to send feedback."
+    "text": "Nej. Koko har ingen konto, annoncer eller analyseværktøjer. Dine indstillinger og din tid forbliver på din egen enhed, og intet sendes nogen steder hen, medmindre du vælger at sende feedback."
    }
   },
   {
    "@type": "Question",
-   "name": "Is Koko free?",
+   "name": "Er Koko gratis?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Koko for your browser is free, with no adverts. Koko for Android is free to use, with no adverts; Koko Plus, an optional one-off purchase of £2.99 through Google Play, adds any app with the +, break times and days off, blocking websites, and Split it up."
+    "text": "Koko til din browser er gratis og uden annoncer. Koko til Android er gratis at bruge uden annoncer; Koko Plus, et valgfrit engangskøb på £2.99 gennem Google Play, tilføjer en app med +, pauser og fridage, blokering af websteder og Del den op."
    }
   },
   {
    "@type": "Question",
-   "name": "Is Koko on iPhone or Mac?",
+   "name": "Er Koko på iPhone eller Mac?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "On iPhone, Koko for your browser works in the Orion browser, and on a Mac it works in Chrome, Edge or Opera. Apps of its own for Mac and iPhone are in development."
+    "text": "På iPhone fungerer Koko til din browser i Orion-browseren, og på en Mac fungerer den i Chrome, Edge eller Opera. Egne apps til Mac og iPhone er under udvikling."
    }
   },
   {
    "@type": "Question",
-   "name": "Is Koko a medical treatment?",
+   "name": "Er Koko en medicinsk behandling?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Koko is a tool for everyday habits, not a medical device, and it doesn't diagnose or treat any condition."
+    "text": "Nej. Koko er et redskab til hverdagsvaner, ikke et medicinsk udstyr, og den diagnosticerer eller behandler ikke nogen lidelser."
    }
   },
   {
    "@type": "Question",
-   "name": "Is this Koko related to Koko the gorilla or the film Coco?",
+   "name": "Er denne Koko relateret til gorillaen Koko eller filmen Coco?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. This Koko is a screen-time app made by Niko (Nicholas Phocas). It isn't connected to Koko the gorilla, or to Disney and Pixar's film Coco."
+    "text": "Nej. Denne Koko er en skærmtid-app lavet af Niko (Nicholas Phocas). Den har ingen forbindelse til gorillaen Koko eller til Disney og Pixars film Coco."
    }
   }
  ]
@@ -599,8 +613,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  "@graph": [
   {
    "@type": "VideoObject",
-   "name": "Time's up: how Koko slows your feeds",
-   "description": "You open Instagram for 5 minutes. Koko, the screen-time app, gives your feeds a daily bar, and when it's used up they slow down, gently. Never a lockout.",
+   "name": "Tiden er gået: sådan gør Koko dine feeds langsommere",
+   "description": "Du åbner Instagram i 5 minutter. Koko, skærmtid-appen, giver dine feeds en daglig bjælke, og når den er opbrugt, bliver de langsomme på en blid måde. Aldrig en udelukkelse.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-times-up.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-times-up.mp4",
    "uploadDate": "2026-12-08",
@@ -613,8 +627,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Stop deleting Instagram: Koko slows only the endless scroll",
-   "description": "Pick the parts of Instagram, YouTube and TikTok that pull you in. Messages and study videos stay fast; only the endless scroll slows down. Koko, the screen-time app.",
+   "name": "Stop med at slette Instagram: Koko gør kun den endeløse scroll langsommere",
+   "description": "Vælg de dele af Instagram, YouTube og TikTok, der trækker i dig. Beskeder og studievideoer forbliver hurtige; kun den endeløse scroll bliver langsommere. Koko, skærmtid-appen.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.mp4",
    "uploadDate": "2026-12-08",
@@ -627,8 +641,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Meet Koko, the screen-time app",
-   "description": "Meet Koko: make Koko yours with 19 hairstyles, skin tones and glasses, set a bedtime, and fit Koko around your day, from 5 minutes to 5 hours.",
+   "name": "Mød Koko, skærmtid-appen",
+   "description": "Mød Koko: gør Koko til din egen med 19 frisurer, hudfarver og briller, indstil sengetid, og få Koko til at passe til din dag, fra 5 minutter til 5 timer.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-meet-koko.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-meet-koko.mp4",
    "uploadDate": "2026-12-08",
@@ -642,6 +656,36 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  ]
 }
 </script>
+
+      <div class="bridge onsky">
+        <h2>Inden i Koko-appen</h2>
+        <p>De rigtige skærmbilleder af Koko, skærmtid-appen, i din browser.</p>
+      </div>
+
+      <!-- Koko's screens: website/screens, written by tools/make_media.py from the Chrome Web Store screenshots.
+           Their names are in the sitemap too (tools/legal.py), so image search shows the app itself. -->
+      <div class="screens">
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-bar.jpg" alt="Koko skærmtid-app: din daglige bjælke med 23 minutter tilbage og tid brugt i dag på Instagram, YouTube og TikTok" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Din daglige bjælke</h3><p>Se, hvor meget tid der er tilbage i dag, og hvor resten blev af.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-slows-feeds.jpg" alt="Koko skærmtid-app: tiden er gået, så feeds bliver langsommere, med 10 til 30 ekstra minutter, hvis du har brug for dem" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Er tiden gået? Feeds bliver langsommere.</h3><p>Aldrig en udelukkelse. Fyld 10 til 30 minutter på, når du har brug for det.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-instagram-youtube-tiktok.jpg" alt="Koko skærmtid-app: vælg hvilke dele af Instagram, YouTube og TikTok der skal blive langsommere, såsom Reels og Shorts" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Kun de dele, der fanger dig</h3><p>Reels og Shorts kan blive langsommere, mens beskeder og studievideoer forbliver hurtige.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-design-your-koko.jpg" alt="Koko skærmtid-app: design din egen Koko med 19 frisurer, hårfarver, hudfarver og briller" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Gør Koko til din egen</h3><p>19 frisurer, hårfarver, hudfarver, briller og mere.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-time-settings.jpg" alt="Indstillinger for Koko skærmtid-app: daglig tid, tidspunkt for at stå op, sengetid, pauser og fridage" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Bygget op omkring din dag</h3><p>Daglig tid fra 5 minutter til 5 timer, sengetid, pauser og fridage.</p></figcaption>
+        </figure>
+      </div>
 
       <div class="pillars">
         <div class="card">
@@ -715,37 +759,37 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <h2>Hvad Koko håber at opnå</h2>
         <p>Der er intet galt i at se videoer, tale med venner eller opdage nye ting online. Problemet starter, når vi bliver ved med at gøre det uden rigtig at vælge det. Kokos mål er at hjælpe folk med:</p>
         <ul class="hopes">
-          <li><b>Get their time back</b>Less endless scrolling, more time for the things they actually want to do.</li>
-          <li><b>Become more intentional</b>A moment to ask, "do I really want to keep going?"</li>
-          <li><b>Find a better balance</b>Enjoy their favourite sites and apps without feeling they have to stay connected.</li>
-          <li><b>Build healthier routines</b>Make it easier to put the phone down to study, work, sleep or be with people.</li>
+          <li><b>Få deres tid tilbage</b>Mindre uendelig scrolling, mere tid til de ting, de rent faktisk gerne vil lave.</li>
+          <li><b>Bliv mere bevidst</b>Et øjeblik til at spørge: "vil jeg egentlig gerne fortsætte?"</li>
+          <li><b>Find en bedre balance</b>Nyd yndlingswebsteder og -apps uden at føle, at du skal være på hele tiden.</li>
+          <li><b>Opbyg sundere rutiner</b>Gør det lettere at lægge telefonen fra sig for at studere, arbejde, sove eller være sammen med andre.</li>
         </ul>
       </div>
 
       <div class="card faq">
-        <h2>Questions about Koko</h2>
-        <div class="faq-item"><h3>What is Koko?</h3><p>Koko is a screen-time app for web browsers (Chrome, Edge and Opera on computers, Firefox for Android, and Orion on iPhone) and for Android phones. It slows down the sites and apps you choose once your daily time is used, instead of blocking them.</p></div>
-        <div class="faq-item"><h3>How is Koko different from an app blocker?</h3><p>An app blocker locks an app when your time is up. Koko never locks anything. It adds short delays to loading that grow the longer you keep scrolling, so after about ten minutes a page can take around eight seconds. When you stop, the delays fade and everything runs at full speed again.</p></div>
-        <div class="faq-item"><h3>Which sites and apps can Koko slow down?</h3><p>In your browser: Instagram, YouTube, TikTok, Facebook, X and Reddit, plus any site you add, and you can choose just parts of them, such as YouTube Shorts or Instagram Reels. On Android: the apps you choose, and if you like, their websites in Chrome and Samsung Internet.</p></div>
-        <div class="faq-item"><h3>What counts towards my daily time?</h3><p>Only time when a site or app you chose is on screen and loading something, such as a feed you're scrolling or a video that's playing. A paused video, a page left open in another tab, and anything you didn't choose never count.</p></div>
-        <div class="faq-item"><h3>How much time do I get?</h3><p>One hour a day to start with. You can change it to anything from 5 minutes to 5 hours, and when it runs out it can partly refill while you're away.</p></div>
-        <div class="faq-item"><h3>Does Koko collect my data?</h3><p>No. Koko has no account, adverts or analytics. Your settings and your time stay on your own device, and nothing is sent anywhere unless you choose to send feedback.</p></div>
-        <div class="faq-item"><h3>Is Koko free?</h3><p>Koko for your browser is free, with no adverts. Koko for Android is free to use, with no adverts; Koko Plus, an optional one-off purchase of £2.99 through Google Play, adds any app with the +, break times and days off, blocking websites, and Split it up.</p></div>
-        <div class="faq-item"><h3>Is Koko on iPhone or Mac?</h3><p>On iPhone, Koko for your browser works in the Orion browser, and on a Mac it works in Chrome, Edge or Opera. Apps of its own for Mac and iPhone are in development.</p></div>
-        <div class="faq-item"><h3>Is Koko a medical treatment?</h3><p>No. Koko is a tool for everyday habits, not a medical device, and it doesn't diagnose or treat any condition.</p></div>
-        <div class="faq-item"><h3>Is this Koko related to Koko the gorilla or the film Coco?</h3><p>No. This Koko is a screen-time app made by Niko (Nicholas Phocas). It isn't connected to Koko the gorilla, or to Disney and Pixar's film Coco.</p></div>
+        <h2>Spørgsmål om Koko</h2>
+        <div class="faq-item"><h3>Hvad er Koko?</h3><p>Koko er en skærmtid-app til webbrowsere (Chrome, Edge og Opera på computere, Firefox til Android og Orion på iPhone) og til Android-telefoner. Den gør de websteder og apps, du vælger, langsommere, når din daglige tid er brugt, i stedet for at blokere dem.</p></div>
+        <div class="faq-item"><h3>Hvordan adskiller Koko sig fra en app-blokering?</h3><p>En app-blokering låser en app, når din tid er gået. Koko låser aldrig noget. Den tilføjer korte forsinkelser til indlæringen, som vokser, jo længere du scroller, så efter cirka ti minutter kan en side tage omkring otte sekunder. Når du stopper, forsvinder forsinkelserne, og alt kører med fuld fart igen.</p></div>
+        <div class="faq-item"><h3>Hvilke websteder og apps kan Koko gøre langsommere?</h3><p>I din browser: Instagram, YouTube, TikTok, Facebook, X og Reddit samt ethvert websted, du tilføjer, og du kan vælge blot dele af dem, såsom YouTube Shorts eller Instagram Reels. På Android: de apps du vælger, og hvis du vil, deres websteder i Chrome og Samsung Internet.</p></div>
+        <div class="faq-item"><h3>Hvad tæller med i min daglige tid?</h3><p>Kun tid, hvor et websted eller en app, du har valgt, er på skærmen og indlæser noget, såsom et feed, du scroller i, eller en video, der afspilles. En pausevideo, en side efterladt åben i en anden fane og alt det, du ikke valgte, tæller aldrig med.</p></div>
+        <div class="faq-item"><h3>Hvor meget tid får jeg?</h3><p>En time om dagen til at starte med. Du kan ændre den til alt fra 5 minutter til 5 timer, og når den er brugt op, kan den delvist fyldes op igen, mens du er væk.</p></div>
+        <div class="faq-item"><h3>Indsamler Koko mine data?</h3><p>Nej. Koko har ingen konto, annoncer eller analyseværktøjer. Dine indstillinger og din tid forbliver på din egen enhed, og intet sendes nogen steder hen, medmindre du vælger at sende feedback.</p></div>
+        <div class="faq-item"><h3>Er Koko gratis?</h3><p>Koko til din browser er gratis og uden annoncer. Koko til Android er gratis at bruge uden annoncer; Koko Plus, et valgfrit engangskøb på £2.99 gennem Google Play, tilføjer en app med +, pauser og fridage, blokering af websteder og Del den op.</p></div>
+        <div class="faq-item"><h3>Er Koko på iPhone eller Mac?</h3><p>På iPhone fungerer Koko til din browser i Orion-browseren, og på en Mac fungerer den i Chrome, Edge eller Opera. Egne apps til Mac og iPhone er under udvikling.</p></div>
+        <div class="faq-item"><h3>Er Koko en medicinsk behandling?</h3><p>Nej. Koko er et redskab til hverdagsvaner, ikke et medicinsk udstyr, og den diagnosticerer eller behandler ikke nogen lidelser.</p></div>
+        <div class="faq-item"><h3>Er denne Koko relateret til gorillaen Koko eller filmen Coco?</h3><p>Nej. Denne Koko er en skærmtid-app lavet af Niko (Nicholas Phocas). Den har ingen forbindelse til gorillaen Koko eller til Disney og Pixars film Coco.</p></div>
       </div>
 
       <div class="closing onsky">
-        <p class="big">Less scrolling. More living.</p>
-        <div class="next"><a class="btn green" href="products.html">See where you can use Koko</a><a class="btn" href="about.html">Read Koko's story</a></div>
+        <p class="big">Det var det! Mindre scrolling, mere liv.</p>
+        <div class="next"><a class="btn green" href="products.html">Se, hvor du kan bruge Koko</a><a class="btn" href="about.html">Læs Kokos historie</a></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <nav class="legal" aria-label="Privatliv og juridisk"><!--legal--><a href="../privacy.html">Privatlivspolitik</a><a href="../terms.html">Brugervilkår</a><a href="../cookies.html">Cookies notice</a><a href="../accessibility.html">Accessibility statement</a><a href="../legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by Nicholas Phocas · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <nav class="legal" aria-label="Privatliv og juridisk"><!--legal--><a href="../privacy.html">Privatlivspolitik</a><a href="../terms.html">Brugervilkår</a><a href="../cookies.html">Cookiepolitik</a><a href="../accessibility.html">Tilgængelighedserklæring</a><a href="../legal.html">Appenes juridiske sider</a><!--/legal--></nav>
+    <small>Koko · Mindre scrolling, mere liv. · Lavet af Nicholas Phocas · <a href="contact.html" style="color:inherit">Kontakt</a></small>
   </footer>
 </div>
 
@@ -754,19 +798,19 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 <script type="application/json" id="site-words">
 {
  "hello": [
-  "Hi, I'm Koko! Welcome in.",
-  "I won't ever block you. I just slow things down a little.",
-  "Less scrolling. More living.",
-  "Fancy looking out of the window for a bit?",
-  "Everything stays on your own device.",
-  "Your hour is yours. Use it however you like."
+  "Hej, jeg er Koko! Velkommen til.",
+  "Jeg vil aldrig blokere dig. Jeg gør bare tingene lidt langsommere.",
+  "Mindre scrolling. Mere liv.",
+  "Har du lyst til at kigge ud af vinduet et øjeblik?",
+  "Alt bliver på din egen enhed.",
+  "Din time er din. Brug den, præcis som du vil."
  ],
- "copied": "Copied!",
- "select_it": "Select it above",
- "which_koko": "Which Koko",
- "sent_from": "Sent from Koko's website",
- "share_title": "Less scrolling. More living.",
- "share_text": "The screen-time app that slows endless scrolling instead of blocking it. No account; everything stays on your device."
+ "copied": "Kopieret!",
+ "select_it": "Vælg den ovenfor",
+ "which_koko": "Hvilken Koko",
+ "sent_from": "Sendt fra Kokos website",
+ "share_title": "Mindre scrolling. Mere liv.",
+ "share_text": "Skærmtidsappen, der gør endeløs scrolling langsommere i stedet for at blokere den. Ingen konto; alt bliver på din enhed."
 }
 </script>
 <script>
