@@ -190,7 +190,7 @@ a { color: var(--line); text-underline-offset: 3px; }
 .brand img { width: 44px; height: 44px; }
 .langs { font: 600 1rem var(--body); color: var(--ink); background: var(--card); border: 2px solid var(--line); border-radius: 14px;
   box-shadow: 3px 3px 0 var(--line); padding: 8px 10px; min-height: 44px; max-width: 46vw; cursor: pointer; }
-.langs:empty { display: none; }
+.langs { display: none; } /* language picker hidden; pages still open in the visitor's language automatically */
 
 /* ---------- Hero: Koko, with "welcome" drifting by in many languages ---------- */
 .hero { position: relative; height: clamp(400px, 62vh, 580px); margin-top: 4px; }
