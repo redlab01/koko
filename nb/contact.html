@@ -96,7 +96,12 @@
   "@id": "https://trykokos.com/#founder",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Grunnlegger av Koko"
+  "jobTitle": "Grunnlegger av Koko",
+  "url": "https://trykokos.com/about.html",
+  "sameAs": [
+   "https://www.linkedin.com/in/nicholas-p-1150621b3/",
+   "https://www.instagram.com/nikoz024/"
+  ]
  },
  "creator": {
   "@type": "Person",
@@ -165,7 +170,11 @@
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
   "jobTitle": "Grunnlegger av Koko",
-  "url": "https://trykokos.com/about.html"
+  "url": "https://trykokos.com/about.html",
+  "sameAs": [
+   "https://www.linkedin.com/in/nicholas-p-1150621b3/",
+   "https://www.instagram.com/nikoz024/"
+  ]
  }
 }
 </script>
@@ -415,9 +424,11 @@ a { color: var(--line); text-underline-offset: 3px; }
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-.social .btn { width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
-.ico { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.social-title { font: 400 1.5rem/1 var(--hand); color: var(--onsky); margin: 0; }
+.social .btn { font-size: 1.1rem; padding: 8px 16px 8px 12px; }
+.ico { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ico .dot { fill: currentColor; stroke-width: 1.4; }
+.official { margin: 10px 0 0; padding-left: 1.2em; display: grid; gap: 6px; font-weight: 600; }
 .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .9rem; font-weight: 600; }
 .legal a { color: var(--onsky); padding: 6px 0; }
 footer small { color: var(--onsky-muted); font-weight: 600; }
@@ -518,6 +529,17 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
       </form>
 
       <div class="card">
+        <h2 style="font-size:1.8rem">Kokos offisielle sider</h2>
+        <p>Dette er Kokos egne kontoer, som drives av Niko. Følg dem for nyheter om Koko, eller send en melding der.</p>
+        <ul class="official">
+          <li><a href="https://www.instagram.com/trykokos/" target="_blank" rel="me noopener">Koko på Instagram: @trykokos</a></li>
+          <li><a href="https://www.linkedin.com/company/trykoko/" target="_blank" rel="me noopener">Koko på LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597487394627" target="_blank" rel="me noopener">Koko på Facebook</a></li>
+          <li><a href="https://x.com/trykokos" target="_blank" rel="me noopener">Koko på X: @trykokos</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
         <h2 style="font-size:1.8rem">Eller send oss en e-post selv</h2>
         <p>Skriv til <strong id="email">hello@trykokos.com</strong> <button type="button" class="btn" id="copy-email" style="font-size:1rem;padding:6px 12px;margin-left:6px"><span>Kopier</span></button></p>
         <p class="note">Ved problemer hjelper det å si hva du gjorde, hvilken nettleser eller telefon du bruker, og hva du forventet skulle skje. Du kan også bruke Tilbakemelding-knappen i Kokos innstillinger.</p>
@@ -527,15 +549,16 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 
   <footer>
     <!-- Koko's own pages elsewhere; the same addresses are in the Organization's sameAs above -->
-    <nav class="social" aria-label="Koko på sosiale medier">
+    <h2 class="social-title" id="social-title">Kokos offisielle sider</h2>
+    <nav class="social" aria-labelledby="social-title">
       <a class="btn" href="https://www.instagram.com/trykokos/" target="_blank" rel="me noopener" aria-label="Koko på Instagram">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="dot"/></svg></a>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" class="dot"/></svg><span>Instagram</span></a>
       <a class="btn" href="https://www.linkedin.com/company/trykoko/" target="_blank" rel="me noopener" aria-label="Koko på LinkedIn">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.2 10.5v6M12 16.5v-6M12 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/><circle cx="8.2" cy="7.6" r=".6" class="dot"/></svg></a>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8.2 10.5v6M12 16.5v-6M12 13.2a2.6 2.6 0 0 1 5.2 0v3.3"/><circle cx="8.2" cy="7.6" r=".6" class="dot"/></svg><span>LinkedIn</span></a>
       <a class="btn" href="https://www.facebook.com/profile.php?id=61597487394627" target="_blank" rel="me noopener" aria-label="Koko på Facebook">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 20.5v-7h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.6a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H9v3h2.5v7"/></svg></a>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 20.5v-7h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.6a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.1H9v3h2.5v7"/></svg><span>Facebook</span></a>
       <a class="btn" href="https://x.com/trykokos" target="_blank" rel="me noopener" aria-label="Koko på X">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg></a>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Personvern og vilkår"><!--legal--><a href="../privacy.html">Personvernerklæring</a><a href="../terms.html">Bruksvilkår</a><a href="../cookies.html">Informasjonskapsler</a><a href="../accessibility.html">Tilgjengelighetserklæring</a><a href="../legal.html">Appenes juridiske sider</a><!--/legal--></nav>
     <small>Koko · Mindre scrolling, mer liv. · Laget av Nicholas Phocas · <a href="contact.html" style="color:inherit">Kontakt</a></small>
