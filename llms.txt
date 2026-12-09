@@ -20,6 +20,25 @@
 - Koko for Android. Testing now.
 - Koko for Mac and iPhone: in development.
 
+## Who made Koko
+
+Koko was created by Nicholas Phocas (Niko), its founder, who designs and builds it.
+
+- Nicholas Phocas on LinkedIn: https://www.linkedin.com/in/nicholas-p-1150621b3/
+- Nicholas Phocas on Instagram: https://www.instagram.com/nikoz024/
+
+## Koko's official pages
+
+These are Koko's own accounts, run by Niko. They are linked from every page of trykokos.com (the footer) and listed on the Contact page.
+
+- Instagram: https://www.instagram.com/trykokos/ (@trykokos)
+- LinkedIn: https://www.linkedin.com/company/trykoko/
+- Facebook: https://www.facebook.com/profile.php?id=61597487394627
+- X (Twitter): https://x.com/trykokos (@trykokos)
+- Chrome Web Store: https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco
+- Firefox Add-ons: https://addons.mozilla.org/firefox/addon/trykokos/
+- Email: hello@trykokos.com
+
 ## Pages
 
 - [Mission and how Koko works](en/): what Koko is, Koko vs. app blockers, what counts, and questions and answers
