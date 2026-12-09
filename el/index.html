@@ -69,7 +69,7 @@
 <meta property="og:image" content="https://trykokos.com/share/koko-screen-time-app-el.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Koko, the screen-time app: Less scrolling. More living.">
+<meta property="og:image:alt" content="Κόκο, η εφαρμογή χρόνου οθόνης: Λιγότερη κύλιση, περισσότερη ζωή.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://trykokos.com/share/koko-screen-time-app-el.png">
 <link rel="icon" href="../favicon.png">
@@ -83,7 +83,7 @@
   "Koko screen time",
   "Koko app"
  ],
- "description": "Koko is a screen-time app for web browsers and Android phones. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything is kept on your own device.",
+ "description": "Το Κόκο είναι μια εφαρμογή χρόνου οθόνης για περιηγητές ιστού και κινητά Android. Αντί να αποκλείει ιστότοπους και εφαρμογές, επιβραδύνει σταδιακά όσες επιλέξετε μόλις τελειώσει ο ημερήσιος χρόνος σας, και τις επαναφέρει στην κανονική ταχύτητα όταν σταματάτε. Τα πάντα διατηρούνται στη δική σας συσκευή.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
  "offers": {
@@ -95,7 +95,7 @@
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Ιδρυτής του Κόκο"
  },
  "creator": {
   "@type": "Person",
@@ -109,13 +109,16 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
-  "Progressive slowdown instead of hard blocking",
-  "One hour a day by default, adjustable from 5 minutes to 5 hours",
-  "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only",
-  "Local-first: settings and usage stay on the device",
-  "No account, adverts or analytics"
+  "Σταδιακή επιβράδυνση αντί για απόλυτο αποκλεισμό",
+  "Μία ώρα την ημέρα από προεπιλογή, με δυνατότητα ρύθμισης από 5 λεπτά έως 5 ώρες",
+  "Επιλεκτική παρακολούθηση ροών σύντομου περιεχομένου, όπως αποκλειστικά YouTube Shorts ή Instagram Reels",
+  "Τοπική προτεραιότητα: οι ρυθμίσεις και η χρήση παραμένουν στη συσκευή",
+  "Χωρίς λογαριασμό, διαφημίσεις ή αναλυτικά στοιχεία"
  ]
 }
 </script>
@@ -134,7 +137,7 @@
   "width": 1024,
   "height": 1024,
   "name": "Koko, the mascot of the Koko screen-time app",
-  "caption": "Koko: a round, smiling face with curly ginger hair and freckles, the character of the Koko screen-time app (trykokos.com)",
+  "caption": "Κόκο: ένα στρογγυλό, χαμογελαστό πρόσωπο με σγουρά κόκκινα μαλλιά και φακίδες, ο χαρακτήρας της εφαρμογής χρόνου οθόνης Κόκο (trykokos.com)",
   "creator": {
    "@type": "Person",
    "name": "Nicholas Phocas",
@@ -146,17 +149,18 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-el.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
   "name": "Nicholas Phocas",
   "alternateName": "Niko",
-  "jobTitle": "Founder of Koko"
+  "jobTitle": "Ιδρυτής του Κόκο"
  }
 }
 </script>
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -599,8 +613,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  "@graph": [
   {
    "@type": "VideoObject",
-   "name": "Time's up: how Koko slows your feeds",
-   "description": "You open Instagram for 5 minutes. Koko, the screen-time app, gives your feeds a daily bar, and when it's used up they slow down, gently. Never a lockout.",
+   "name": "Ο χρόνος τελείωσε: πώς το Κόκο επιβραδύνει τις ροές σας",
+   "description": "Ανοίγετε το Instagram για 5 λεπτά. Το Κόκο, η εφαρμογή χρόνου οθόνης, δίνει στις ροές σας μια ημερήσια μπάρα, και όταν τελειώσει, επιβραδύνουν απαλά. Χωρίς ποτέ αποκλεισμό.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-times-up.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-times-up.mp4",
    "uploadDate": "2026-12-08",
@@ -613,8 +627,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Stop deleting Instagram: Koko slows only the endless scroll",
-   "description": "Pick the parts of Instagram, YouTube and TikTok that pull you in. Messages and study videos stay fast; only the endless scroll slows down. Koko, the screen-time app.",
+   "name": "Σταματήστε να διαγράφετε το Instagram: Το Κόκο επιβραδύνει μόνο την ατέλειωτη κύλιση",
+   "description": "Επιλέξτε τα μέρη του Instagram, του YouTube και του TikTok που σας τραβούν. Τα μηνύματα και τα βίντεο μελέτης παραμένουν γρήγορα· μόνο η ατέλειωτη κύλιση επιβραδύνεται. Κόκο, η εφαρμογή χρόνου οθόνης.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-stop-deleting-instagram.mp4",
    "uploadDate": "2026-12-08",
@@ -627,8 +641,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   },
   {
    "@type": "VideoObject",
-   "name": "Meet Koko, the screen-time app",
-   "description": "Meet Koko: make Koko yours with 19 hairstyles, skin tones and glasses, set a bedtime, and fit Koko around your day, from 5 minutes to 5 hours.",
+   "name": "Γνωρίστε το Κόκο, την εφαρμογή χρόνου οθόνης",
+   "description": "Γνωρίστε το Κόκο: κάντε το Κόκο δικό σας με 19 χτενίσματα, αποχρώσεις δέρματος και γυαλιά, ορίστε ώρα ύπνου και προσαρμόστε το Κόκο στη μέρα σας, από 5 λεπτά έως 5 ώρες.",
    "thumbnailUrl": "https://trykokos.com/videos/koko-meet-koko.jpg",
    "contentUrl": "https://trykokos.com/videos/koko-meet-koko.mp4",
    "uploadDate": "2026-12-08",
@@ -642,6 +656,36 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  ]
 }
 </script>
+
+      <div class="bridge onsky">
+        <h2>Μέσα στην εφαρμογή Κόκο</h2>
+        <p>Οι πραγματικές οθόνες του Κόκο, της εφαρμογής χρόνου οθόνης, στον περιηγητή σας.</p>
+      </div>
+
+      <!-- Koko's screens: website/screens, written by tools/make_media.py from the Chrome Web Store screenshots.
+           Their names are in the sitemap too (tools/legal.py), so image search shows the app itself. -->
+      <div class="screens">
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-bar.jpg" alt="Εφαρμογή χρόνου οθόνης Κόκο: η ημερήσια μπάρα σας με 23 λεπτά να απομένουν, και ο σημερινός χρόνος σε Instagram, YouTube και TikTok" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Η ημερήσια μπάρα</h3><p>Δείτε πόσος χρόνος απομένει σήμερα και πού πήγε ο υπόλοιπος.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-slows-feeds.jpg" alt="Εφαρμογή χρόνου οθόνης Κόκο: ο χρόνος τελείωσε, οπότε οι ροές επιβραδύνονται, με 10 έως 30 επιπλέον λεπτά αν τα χρειάζεστε" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Τελείωσε ο χρόνος; Οι ροές επιβραδύνονται.</h3><p>Ποτέ αποκλεισμός. Προσθέστε 10 έως 30 λεπτά όταν το χρειάζεστε.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-instagram-youtube-tiktok.jpg" alt="Εφαρμογή χρόνου οθόνης Κόκο: επιλέξτε ποια μέρη των Instagram, YouTube και TikTok επιβραδύνονται, όπως τα Reels και τα Shorts" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Μόνο τα μέρη που σας τραβούν</h3><p>Τα Reels και τα Shorts μπορούν να επιβραδυνθούν ενώ τα μηνύματα και τα βίντεο μελέτης παραμένουν γρήγορα.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-design-your-koko.jpg" alt="Εφαρμογή χρόνου οθόνης Κόκο: σχεδιάστε το δικό σας Κόκο με 19 χτενίσματα, χρώματα μαλλιών, τόνους δέρματος και γυαλιά" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Κάντε το Κόκο δικό σας</h3><p>19 χτενίσματα, χρώματα μαλλιών, τόνοι δέρματος, γυαλιά και πολλά άλλα.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-time-settings.jpg" alt="Ρυθμίσεις εφαρμογής χρόνου οθόνης Κόκο: ημερήσιος χρόνος, ώρα αφύπνισης, ώρα ύπνου, ώρες διαλείμματος και ρεπό" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Χτισμένο γύρω από την ημέρα σας</h3><p>Ημερήσιος χρόνος από 5 λεπτά έως 5 ώρες, ώρα ύπνου, ώρες διαλείμματος και ρεπό.</p></figcaption>
+        </figure>
+      </div>
 
       <div class="pillars">
         <div class="card">
@@ -744,8 +788,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   </main>
 
   <footer>
-    <nav class="legal" aria-label="Απόρρητο και νομικά"><!--legal--><a href="../privacy.html">Πολιτική απορρήτου</a><a href="../terms.html">Όροι χρήσης</a><a href="../cookies.html">Cookies notice</a><a href="../accessibility.html">Accessibility statement</a><a href="../legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by Nicholas Phocas · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <nav class="legal" aria-label="Απόρρητο και νομικά"><!--legal--><a href="../privacy.html">Πολιτική απορρήτου</a><a href="../terms.html">Όροι χρήσης</a><a href="../cookies.html">Ειδοποίηση για τα cookies</a><a href="../accessibility.html">Δήλωση προσβασιμότητας</a><a href="../legal.html">Οι νομικές σελίδες των εφαρμογών</a><!--/legal--></nav>
+    <small>Κόκο · Λιγότερη κύλιση, περισσότερη ζωή. · Δημιουργία από Nicholas Phocas · <a href="contact.html" style="color:inherit">Επικοινωνία</a></small>
   </footer>
 </div>
 
@@ -754,19 +798,19 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 <script type="application/json" id="site-words">
 {
  "hello": [
-  "Hi, I'm Koko! Welcome in.",
-  "I won't ever block you. I just slow things down a little.",
-  "Less scrolling. More living.",
-  "Fancy looking out of the window for a bit?",
-  "Everything stays on your own device.",
-  "Your hour is yours. Use it however you like."
+  "Γεια σας, είμαι το Κόκο! Καλώς ήρθατε.",
+  "Δεν πρόκειται να σας αποκλείσω ποτέ. Απλώς επιβραδύνω τα πράγματα λίγο.",
+  "Λιγότερη κύλιση. Περισσότερη ζωή.",
+  "Θέλετε να κοιτάξετε έξω από το παράθυρο για λίγο;",
+  "Τα πάντα μένουν στη δική σας συσκευή.",
+  "Η ώρα σας είναι δική σας. Χρησιμοποιήστε την όπως θέλετε."
  ],
- "copied": "Copied!",
- "select_it": "Select it above",
- "which_koko": "Which Koko",
- "sent_from": "Sent from Koko's website",
- "share_title": "Less scrolling. More living.",
- "share_text": "The screen-time app that slows endless scrolling instead of blocking it. No account; everything stays on your device."
+ "copied": "Αντιγράφηκε!",
+ "select_it": "Επιλέξτε το παραπάνω",
+ "which_koko": "Ποιο Κόκο",
+ "sent_from": "Συστήθηκε από την ιστοσελίδα του Κόκο",
+ "share_title": "Λιγότερη κύλιση. Περισσότερη ζωή.",
+ "share_text": "Η εφαρμογή χρόνου οθόνης που επιβραδύνει την ατελείωτη κύλιση αντί να την μπλοκάρει. Χωρίς λογαριασμό· όλα μένουν στη συσκευή σας."
 }
 </script>
 <script>

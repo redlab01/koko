@@ -109,7 +109,10 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
   " înc alentiment progressiu en lloc de bloqueig total",
   "Una hora al dia per defecte, ajustable de 5 minuts a 5 hores",
@@ -146,11 +149,12 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-ca.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -642,6 +656,36 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
  ]
 }
 </script>
+
+      <div class="bridge onsky">
+        <h2>Dins de l'aplicació Koko</h2>
+        <p>Les pantalles reals de Koko, l'aplicació de temps de pantalla, al teu navegador.</p>
+      </div>
+
+      <!-- Koko's screens: website/screens, written by tools/make_media.py from the Chrome Web Store screenshots.
+           Their names are in the sitemap too (tools/legal.py), so image search shows the app itself. -->
+      <div class="screens">
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-bar.jpg" alt="Aplicació de temps de pantalla Koko: la teva barra diària amb 23 minuts restant, i el temps d&#x27;avui a Instagram, YouTube i TikTok" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>La teva barra diària</h3><p>Consulta quant de temps queda avui i on ha anat la resta.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-slows-feeds.jpg" alt="Aplicació de temps de pantalla Koko: s&#x27;ha acabat el temps, així que els missatges s&#x27;alenteixen, amb 10 a 30 minuts extres si els necessites" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>S'ha acabat el temps? Els feeds s'alenteixen.</h3><p>Mai cap blocatge. Afegeix de 10 a 30 minuts quan ho necessitis.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-instagram-youtube-tiktok.jpg" alt="Aplicació de temps de pantalla Koko: tria quines parts d&#x27;Instagram, YouTube i TikTok s&#x27;alenteixen, com ara Reels i Shorts" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Només les parts que t'atreuen</h3><p>Reels i Shorts es poden alentir mentre els missatges i els vídeos d'estudi continuen anant ràpid.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-design-your-koko.jpg" alt="Aplicació de temps de pantalla Koko: dissenya el teu propi Koko amb 19 pentinats, colors de cabell, tons de pell i ulleres" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Fes que Koko sigui teu</h3><p>19 pentinats, colors de cabell, tons de pell, ulleres i molt més.</p></figcaption>
+        </figure>
+        <figure class="card screen">
+          <img src="../screens/koko-screen-time-app-daily-time-settings.jpg" alt="Configuració de l&#x27;aplicació de temps de pantalla Koko: temps diari, hora de despertar, hora d&#x27;anar a dormir, hores de descans i dies lliures" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><h3>Construït al voltant del teu dia</h3><p>Temps diari de 5 minuts a 5 hores, hora d'anar a dormir, hores de descans i dies lliures.</p></figcaption>
+        </figure>
+      </div>
 
       <div class="pillars">
         <div class="card">

@@ -109,7 +109,10 @@
  "logo": "https://trykokos.com/koko.png",
  "url": "https://trykokos.com/",
  "installUrl": "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
- "sameAs": ["https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"],
+ "sameAs": [
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
+ ],
  "featureList": [
   "সম্পূর্ণ ব্লক না করে ধীরে ধীরে গতি কমানো",
   "ডিফল্টভাবে দিনে এক ঘণ্টা, ৫ মিনিট থেকে ৫ ঘণ্টা পর্যন্ত পরিবর্তন করা যায়",
@@ -146,11 +149,12 @@
  "image": "https://trykokos.com/share/koko-screen-time-app-bn.png",
  "email": "hello@trykokos.com",
  "sameAs": [
-  "https://www.linkedin.com/company/trykoko",
+  "https://www.instagram.com/trykokos/",
+  "https://www.linkedin.com/company/trykoko/",
   "https://www.facebook.com/profile.php?id=61597487394627",
   "https://x.com/trykokos",
-  "https://www.instagram.com/trykokos/",
-  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco"
+  "https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco",
+  "https://addons.mozilla.org/firefox/addon/trykokos/"
  ],
  "founder": {
   "@type": "Person",
@@ -296,6 +300,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
 .film h3 { font-size: 1.55rem; margin-bottom: 4px; }
 .film p { font-size: .95rem; }
+.feature > .screens { margin-top: 30px; }
+.screens { display: grid; gap: 26px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screen { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.screen:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 13px); }
+.screen img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.screen h3 { font-size: 1.35rem; margin-bottom: 4px; }
+.screen p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -408,6 +419,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
     padding: 2px 8px 10px 2px; margin-inline: -2px; }
   .film { scroll-snap-align: center; }
+  .screens { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 88%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .screen, .screen:last-child { scroll-snap-align: center; grid-column: auto; width: auto; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -491,13 +505,13 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 
       <!-- Who Koko is: Koko's own legend, then the truth (Niko, 9 Dec 2026). Koko is never "he" or "she". -->
       <article class="card story" aria-labelledby="who-title">
-        <span class="chip yellow kicker">Meet Koko</span>
-        <h2 id="who-title">Who is Koko?</h2>
-        <h3>The official story</h3>
-        <p>Koko turned up at a startup for a one-week work experience placement, and nobody ever said it was time to go home. Years later, Koko is still there, reorganising everyone's to-do lists and reminding people to drink water.</p>
-        <p>No one remembers hiring Koko, and HR is too scared to ask. Koko now runs the place.</p>
-        <h3>The true story</h3>
-        <p>Niko (Nicholas Phocas), who designed Koko, couldn't think of a cool, modern logo. So Koko is Niko's own face, drawn in Paint 3D.</p>
+        <span class="chip yellow kicker">কোকোর সাথে পরিচিত হন</span>
+        <h2 id="who-title">কোকো কে?</h2>
+        <h3>অফিসিয়াল গল্প</h3>
+        <p>এক সপ্তাহের কাজের অভিজ্ঞতার জন্য কোকো একটি স্টার্টআপে আসে এবং বাড়ি যাওয়ার কথা কেউ কখনো বলেনি। বছর পার হয়ে গেলেও কোকো এখনও সেখানেই আছে, সবার টু-ডু লিস্ট গুছিয়ে দিচ্ছে এবং পানি খাওয়ার কথা মনে করিয়ে দিচ্ছে।</p>
+        <p>কোকোকে কে নিয়োগ করেছিল কেউ তা মনে করতে পারে না, আর এইচআর বিভাগও জিজ্ঞেস করার সাহস পায় না। এখন কোকোই ওই জায়গাটি চালায়।</p>
+        <h3>সত্যিকারের গল্প</h3>
+        <p>নিকো (Nicholas Phocas), যিনি কোকো ডিজাইন করেছেন, কোনো দারুণ বা আধুনিক লোগো খুঁজে পাননি। তাই Paint 3D দিয়ে আঁকা নিকোর নিজের মুখই হলো কোকো।</p>
       </article>
 
       <div class="onsky">
