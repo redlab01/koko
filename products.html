@@ -13,8 +13,14 @@
 <meta property="og:site_name" content="Koko">
 <meta property="og:title" content="Download Koko for Chrome, Edge, Opera, Firefox and Android · Koko">
 <meta property="og:description" content="Get Koko, the screen-time app that slows endless scrolling: a browser extension for Chrome, Edge, Opera, Firefox for Android and Orion on iPhone, and an app for Android. Koko for Mac and iPhone is in development.">
-<meta property="og:image" content="https://trykokos.com/koko.png">
-<meta name="twitter:card" content="summary">
+<meta name="author" content="Nicholas Phocas">
+<!-- The share picture has Koko's name written on it, so search engines, AI assistants and link previews can tell who Koko is -->
+<meta property="og:image" content="https://trykokos.com/koko-screen-time-app.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koko, the screen-time app: Less scrolling. More living.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://trykokos.com/koko-screen-time-app.png">
 <link rel="icon" href="favicon.png">
 <!-- What Koko is, for search engines and AI assistants (schema.org). Keep it true to the page. -->
 <script type="application/ld+json">
@@ -27,9 +33,36 @@
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
- "author": { "@type": "Person", "name": "Niko" },
- "image": "https://trykokos.com/koko.png",
+ "author": { "@type": "Person", "name": "Nicholas Phocas", "alternateName": "Niko", "jobTitle": "Founder of Koko" },
+ "creator": { "@type": "Person", "name": "Nicholas Phocas", "alternateName": "Niko" },
+ "image": ["https://trykokos.com/koko-screen-time-app.png", "https://trykokos.com/koko.png"],
+ "logo": "https://trykokos.com/koko.png",
  "featureList": ["Progressive slowdown instead of hard blocking", "One hour a day by default, adjustable from 5 minutes to 5 hours", "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only", "Local-first: settings and usage stay on the device", "No account, adverts or analytics"]
+}
+</script>
+<!-- Koko the company and its founder, so a search for either name finds the other -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Koko",
+ "alternateName": "Koko screen-time app",
+ "url": "https://trykokos.com/",
+ "logo": {
+  "@type": "ImageObject",
+  "contentUrl": "https://trykokos.com/koko.png",
+  "url": "https://trykokos.com/koko.png",
+  "width": 1024,
+  "height": 1024,
+  "name": "Koko, the mascot of the Koko screen-time app",
+  "caption": "Koko: a round, smiling face with curly ginger hair and freckles, the character of the Koko screen-time app (trykokos.com)",
+  "creator": { "@type": "Person", "name": "Nicholas Phocas", "alternateName": "Niko" },
+  "creditText": "Koko (trykokos.com)",
+  "copyrightNotice": "© 2026 Nicholas Phocas, Koko. All rights reserved."
+ },
+ "image": "https://trykokos.com/koko-screen-time-app.png",
+ "email": "hello@trykokos.com",
+ "founder": { "@type": "Person", "name": "Nicholas Phocas", "alternateName": "Niko", "jobTitle": "Founder of Koko" }
 }
 </script>
 <style>
@@ -158,6 +191,13 @@ a { color: var(--line); text-underline-offset: 3px; }
 .opening blockquote p { font: 400 clamp(1.8rem, 4.2vw, 2.7rem)/1.2 var(--hand); text-wrap: balance; }
 .opening figcaption { margin-top: 14px; font-weight: 600; color: var(--onsky-muted); }
 .pillars { display: grid; gap: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Koko's short films (website/videos/), upright like a phone screen; each loads only when played */
+.feature > .films { margin-top: 30px; }
+.films { display: grid; gap: 26px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.film { margin: 0; padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 16px; border: 2px solid var(--line); background: var(--paper); }
+.film h3 { font-size: 1.55rem; margin-bottom: 4px; }
+.film p { font-size: .95rem; }
 .pillars .card { padding: 26px 26px 28px; }
 .pillars h3 { font-size: 1.7rem; margin-bottom: 10px; }
 .bridge h2 { font-size: clamp(2rem, 4.4vw, 2.6rem); }
@@ -266,6 +306,10 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 
 @media (max-width: 640px) {
   .pillars, .practice, .hopes.uses { grid-template-columns: minmax(0, 1fr); }
+  /* the films side by side, swiped through one at a time */
+  .films { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 8px 10px 2px; margin-inline: -2px; }
+  .film { scroll-snap-align: center; }
   .feature > * + * { margin-top: 34px; }
   .hopes, .hopes.five, .steps { grid-template-columns: minmax(0, 1fr); }
   .hopes.five li, .hopes.five li:nth-child(n+4) { grid-column: auto; }
@@ -298,7 +342,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   <section class="hero" aria-label="Welcome">
     <div class="welcomes" id="welcomes" aria-hidden="true"></div>
     <div class="koko">
-      <button type="button" id="koko" aria-label="Say hello to Koko"><span class="spin"><img src="koko.png" alt="Koko: a round, smiling face with curly ginger hair" width="210" height="210"></span></button>
+      <button type="button" id="koko" aria-label="Say hello to Koko"><span class="spin"><img src="koko.png" alt="Koko, the screen-time app's character: a round, smiling face with curly ginger hair" width="210" height="210"></span></button>
       <p class="bubble card" id="bubble" aria-live="polite">Hi, I'm Koko! Welcome in.</p>
     </div>
   </section>
@@ -336,7 +380,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
             <a class="btn store" href="https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco" aria-label="Get Koko from the Chrome Web Store">Chrome</a>
             <a class="btn store" href="" aria-label="Get Koko from Microsoft Edge Add-ons">Edge</a>
             <a class="btn store" href="" aria-label="Get Koko from Opera add-ons">Opera</a>
-            <a class="btn store" href="" aria-label="Get Koko from Firefox Add-ons (also for Orion)">Firefox</a>
+            <a class="btn store" href="https://addons.mozilla.org/firefox/addon/trykokos/" aria-label="Get Koko from Firefox Add-ons (also for Orion)">Firefox</a>
           </div>
           <button type="button" class="btn more-btn" data-more="more-browser" aria-expanded="false" aria-controls="more-browser"><span class="lbl">How it works ↓</span></button>
         </article>
@@ -408,7 +452,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 
   <footer>
     <nav class="legal" aria-label="Privacy and legal"><!--legal--><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="cookies.html">Cookies notice</a><a href="accessibility.html">Accessibility statement</a><a href="legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by Niko · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <small>Koko · Less scrolling. More living. · Made by Nicholas Phocas · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
 
@@ -578,12 +622,17 @@ function show(first) {
   const here = PAGES.filter(p => document.getElementById(p));      // the built site has one page per file
   const id = here.includes(location.hash.slice(1)) ? location.hash.slice(1) : here[0];
   here.forEach(p => document.getElementById(p).hidden = p !== id);
+  document.querySelectorAll('video').forEach(v => v.pause());     // no film playing on a page that's hidden
   document.querySelectorAll('.tabs .btn').forEach(b => b.dataset.page === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   document.querySelectorAll('.tabs .btn').forEach(b => b.dataset.seed && redraw(b));
   if (!first && here.length > 1) document.querySelector('.tabs').scrollIntoView({ block: 'start' });
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// One film at a time: starting one pauses the others
+const films = document.querySelectorAll('.film video');
+films.forEach(v => v.addEventListener('play', () => films.forEach(o => o !== v && o.pause())));
 
 document.querySelectorAll('[data-more]').forEach(btn => btn.addEventListener('click', () => {
   const panel = document.getElementById(btn.dataset.more), open = panel.hidden;
