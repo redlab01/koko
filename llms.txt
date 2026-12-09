@@ -1,6 +1,6 @@
 # Koko
 
-> Koko is a screen-time app for web browsers and Android phones, made by Niko. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything stays on your own device. (Not connected to Koko the gorilla or to the film Coco.)
+> Koko is a screen-time app for web browsers and Android phones, made by Niko (Nicholas Phocas), its founder. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything stays on your own device. (Not connected to Koko the gorilla or to the film Coco.)
 
 ## What Koko does
 
@@ -22,8 +22,11 @@
 
 ## Pages
 
-- [Mission and how Koko works](index.html): what Koko is, Koko vs. app blockers, what counts, and questions and answers
-- [Products and downloads](products.html)
-- [The story behind Koko and the research](about.html)
-- [Contact](contact.html)
+- [Mission and how Koko works](en/): what Koko is, Koko vs. app blockers, what counts, and questions and answers
+- [Products and downloads](en/products.html)
+- [The story behind Koko and the research](en/about.html)
+- [Contact](en/contact.html)
 - [Privacy and legal](legal.html)
+
+The website is in the 50 languages Koko speaks, each in its own folder with the same pages: en/ (English), es/
+(Spanish), fr/, de/, ja/, zh-Hans/ and so on. The site's bare address opens the visitor's own language.
