@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "Koko je aplikacija za upravljanje vremenom pred ekranom za web-preglednike i Android telefone. Umjesto blokiranja web-stranica i aplikacija, postupno usporava one koje odaberete nakon što potrošite dnevno vrijeme, a kad stanete, opet ih ubrzava. Sve ostaje na vašem uređaju.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Privatnost i pravne napomene"><!--legal--><a href="../privacy.html">Pravila o privatnosti</a><a href="../terms.html">Uvjeti korištenja</a><a href="../cookies.html">Obavijest o kolačićima</a><a href="../accessibility.html">Izjava o pristupačnosti</a><a href="../legal.html">Pravne stranice aplikacija</a><!--/legal--></nav>
-    <small>Koko · Manje listanja, više života. · Izradio <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="contact.html" style="color:inherit">Kontakt</a></small>
+    <small>Koko · Manje listanja, više života. · Izradio <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Vodiči</a> · <a href="contact.html" style="color:inherit">Kontakt</a></small>
   </footer>
 </div>
 

@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "Koko è n'app dû tempu di screen-time pi browser web e telèfuni Android. Inveci di bluccari siti e app, fa jiri cchiù lenti chiddi ca scegghi, a picca a picca, quandu lu to tempu dû jornu finisci, e li fa riaccelerari quannu ti fermi. Tuttu resta ntô to dispusitivu.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Privacy e cosi ligali"><!--legal--><a href="../privacy.html">Pulìtica dâ privacy</a><a href="../terms.html">Cunnizzioni d’usu</a><a href="../cookies.html">Informativa nî cookies</a><a href="../accessibility.html">Dichiarazzioni d'accessibbilitati</a><a href="../legal.html">I pagini ligali dî app</a><!--/legal--></nav>
-    <small>Koko · Menu scroll, cchiù vita. · Fattu di <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="contact.html" style="color:inherit">Cuntattu</a></small>
+    <small>Koko · Menu scroll, cchiù vita. · Fattu di <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
 

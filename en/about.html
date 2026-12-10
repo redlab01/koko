@@ -79,7 +79,8 @@
  "@context": "https://schema.org",
  "@type": "SoftwareApplication",
  "name": "Koko",
- "alternateName": ["Koko screen time", "Koko app"],
+ "alternateName": ["Koko screen time", "Koko app", "Try Koko"],
+ "publisher": { "@id": "https://trykokos.com/#organization" },
  "description": "Koko is a screen-time app for web browsers and Android phones. Instead of blocking sites and apps, it slows down the ones you choose, gradually, once your daily time is used, and speeds them back up when you stop. Everything is kept on your own device.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -94,13 +95,26 @@
  "featureList": ["Progressive slowdown instead of hard blocking", "One hour a day by default, adjustable from 5 minutes to 5 hours", "Selective short-form feed tracking, such as YouTube Shorts or Instagram Reels only", "Local-first: settings and usage stay on the device", "No account, adverts or analytics"]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": ["Try Koko", "trykokos", "trykokos.com", "Koko screen-time app"],
+ "url": "https://trykokos.com/",
+ "publisher": { "@id": "https://trykokos.com/#organization" }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": ["Koko screen-time app", "Try Koko", "trykokos"],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -531,7 +545,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Privacy and legal"><!--legal--><a href="../privacy.html">Privacy policy</a><a href="../terms.html">Terms of use</a><a href="../cookies.html">Cookies notice</a><a href="../accessibility.html">Accessibility statement</a><a href="../legal.html">The apps’ legal pages</a><!--/legal--></nav>
-    <small>Koko · Less scrolling. More living. · Made by <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
+    <small>Koko · Less scrolling. More living. · Made by <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
 

@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "ココは、WEBブラウザとAndroid向けのスクリーンタイムアプリです。サイトやアプリをブロックするのではなく、きょうの時間がなくなると選んだサイトを少しずつゆっくりにし、手を止めるとまた早くします。データはすべてお使いの端末に保存されます。",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="プライバシーと法的事項"><!--legal--><a href="../privacy.html">プライバシーポリシー</a><a href="../terms.html">利用規約</a><a href="../cookies.html">Cookieに関する通知</a><a href="../accessibility.html">ユーザー補助に関する声明</a><a href="../legal.html">法的情報</a><!--/legal--></nav>
-    <small>ココ · 準備完了！スクロールを減らして、自分の時間を過ごしましょう。 · 制作：<a href="../nicholas-phocas.html" style="color:inherit">ニコラス・フォカス</a> · <a href="contact.html" style="color:inherit">お問い合わせ</a></small>
+    <small>Koko · スクロールを減らして、自分の時間を過ごしましょう。 · 制作：<a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
 
