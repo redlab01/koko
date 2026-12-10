@@ -40,6 +40,13 @@ These are Koko's own accounts, run by Niko. They are linked from every page of t
 - Firefox Add-ons: https://addons.mozilla.org/firefox/addon/trykokos/
 - Email: hello@trykokos.com
 
+## Guides (English)
+
+- [How to stop doomscrolling without deleting Instagram or TikTok](guides/stop-doomscrolling.html)
+- [How to limit YouTube Shorts and Instagram Reels (and keep the rest)](guides/limit-youtube-shorts-instagram-reels.html)
+- [A screen-time app that slows apps down instead of blocking them](guides/slow-down-apps-instead-of-blocking.html)
+- [A screen-time add-on for Firefox for Android and Orion on iPhone](guides/screen-time-firefox-android-orion-iphone.html)
+
 ## Pages
 
 - [Mission and how Koko works](en/): what Koko is, Koko vs. app blockers, what counts, and questions and answers

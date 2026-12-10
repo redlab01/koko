@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "کوکو ویب براؤزرز اور Android فونز کے لیے ایک اسکرین ٹائم ایپ ہے۔ سائیٹس اور ایپس کو بلاک کرنے کے بجائے، یہ آپ کی منتخب کردہ سائیٹس کی رفتار آہستہ کر دیتا ہے، بتدریج، جب آپ کا روزانہ کا وقت ختم ہو جاتا ہے، اور رکنے پر انہیں دوبارہ تیز کر دیتا ہے۔ سب ਕੁਝ آپ کے اپنے آلے پر رہتا ہے۔",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -608,7 +636,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="رازداری اور قانونی"><!--legal--><a href="../privacy.html">رازداری کی پالیسی</a><a href="../terms.html">استعمال کی شرائط</a><a href="../cookies.html">کوکیز کا نوٹس</a><a href="../accessibility.html">رسائی کا بیان</a><a href="../legal.html">ایپس کے قانونی صفحات</a><!--/legal--></nav>
-    <small>کوکو · کم اسکرولنگ، زیادہ زندگی۔ · <a href="../nicholas-phocas.html" style="color:inherit">نکولس فوکاس</a> کی تخلیق · <a href="contact.html" style="color:inherit">رابطہ</a></small>
+    <small>کوکو · بس! کم اسکرولنگ، زیادہ زندگی۔ · <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> کی طرف سے بنایا گیا · <a href="../guides/" style="color:inherit">گائیڈز</a> · <a href="contact.html" style="color:inherit">رابطہ</a></small>
   </footer>
 </div>
 

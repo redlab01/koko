@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "A Koko egy képernyőidő-alkalmazás webböngészőkhöz és Android telefonokhoz. A webhelyek és alkalmazások blokkolása helyett fokozatosan lelassítja a választottakat, miután a napi időd elfogyott, és felgyorsítja őket, amikor abbahagyod. Minden a saját eszközödön marad.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Adatvédelem és jogi tudnivalók"><!--legal--><a href="../privacy.html">Adatvédelmi irányelvek</a><a href="../terms.html">Felhasználási feltételek</a><a href="../cookies.html">Sütikre vonatkozó tájékoztató</a><a href="../accessibility.html">Akadálymentességi nyilatkozat</a><a href="../legal.html">Az alkalmazások jogi oldalai</a><!--/legal--></nav>
-    <small>Koko · Kevesebb görgetés, több élet. · Készítő: <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="contact.html" style="color:inherit">Kapcsolat</a></small>
+    <small>Koko · Kevesebb görgetés, több élet. · Készítő: <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Útmutatók</a> · <a href="contact.html" style="color:inherit">Kapcsolat</a></small>
   </footer>
 </div>
 

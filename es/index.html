@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "Koko es una app de tiempo de pantalla para navegadores web y teléfonos Android. En vez de bloquear sitios y apps, ralentiza los que elijas, poco a poco, una vez que usas tu tiempo diario, y vuelve a acelerarlos cuando paras. Todo se queda en tu propio dispositivo.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="Privacidad y avisos legales"><!--legal--><a href="../privacy.html">Política de privacidad</a><a href="../terms.html">Condiciones de uso</a><a href="../cookies.html">Aviso de cookies</a><a href="../accessibility.html">Declaración de accesibilidad</a><a href="../legal.html">Páginas legales de las aplicaciones</a><!--/legal--></nav>
-    <small>Koko · Menos scroll, más vida. · Hecho por <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="contact.html" style="color:inherit">Contacto</a></small>
+    <small>Koko · Menos scroll, más vida. · Creado por <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guías</a> · <a href="contact.html" style="color:inherit">Contacto</a></small>
   </footer>
 </div>
 

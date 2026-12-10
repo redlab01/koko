@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "कोको वेब ब्राउजरहरू र एन्ड्रोइड फोनहरूको लागि स्क्रिन-टाइम एप हो। साइटहरू र एपहरू ब्लक गर्नुको सट्टा, यसले तपाईंको दैनिक समय सकिएपछि तपाईंले छानेका कुराहरूलाई बिस्तारै ढिलो बनाउँछ, र तपाईं रोकिँदा फेरि छिटो बनाउँछ। सबै कुरा तपाईंको आफ्नै उपकरणमा सुरक्षित रहन्छ।",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -831,7 +859,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="गोपनीयता र कानुनी जानकारी"><!--legal--><a href="../privacy.html">गोपनीयता नीति</a><a href="../terms.html">प्रयोगका सर्तहरू</a><a href="../cookies.html">कुकीजसम्बन्धी सूचना</a><a href="../accessibility.html">पहुँचसम्बन्धी कथन</a><a href="../legal.html">एपहरूको कानुनी पृष्ठहरू</a><!--/legal--></nav>
-    <small>कोको · कम स्क्रोलिङ, धेरै जीवन। · <a href="../nicholas-phocas.html" style="color:inherit">निकोलस फोकास</a>द्वारा निर्मित · <a href="contact.html" style="color:inherit">सम्पर्क</a></small>
+    <small>कोको · कम स्क्रोलिङ, धेरै जीवन। · <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> द्वारा निर्मित · <a href="../guides/" style="color:inherit">गाइडहरू</a> · <a href="contact.html" style="color:inherit">सम्पर्क</a></small>
   </footer>
 </div>
 

@@ -81,8 +81,12 @@
  "name": "Koko",
  "alternateName": [
   "Koko screen time",
-  "Koko app"
+  "Koko app",
+  "Try Koko"
  ],
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ },
  "description": "කොකෝ යනු වෙබ් බ්‍රවුසර සහ Android දුරකථන සඳහා වන තිර කාලය කළමනාකරණය කරන යෙදුමකි. අඩවි සහ යෙදුම් අවහිර කරනවා වෙනුවට, ඔබේ දවසේ කාලය අවසන් වූ පසු, ඔබ තෝරාගත් ඒවා ක්‍රමයෙන් සෙමින් ක්‍රියාත්මක කරන අතර, ඔබ නැවැත්වූ විට නැවත වේගවත් කරයි. සියල්ල ඔබේම උපාංගයේ රඳවා ගනී.",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Chrome, Microsoft Edge, Opera, Firefox for Android, Orion for iPhone, Android",
@@ -134,13 +138,37 @@
  ]
 }
 </script>
+<!-- The website itself: the name Google shows for it, and the other names people search for -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "@id": "https://trykokos.com/#website",
+ "name": "Koko",
+ "alternateName": [
+  "Try Koko",
+  "trykokos",
+  "trykokos.com",
+  "Koko screen-time app"
+ ],
+ "url": "https://trykokos.com/",
+ "publisher": {
+  "@id": "https://trykokos.com/#organization"
+ }
+}
+</script>
 <!-- Koko the company and its founder, so a search for either name finds the other -->
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Organization",
+ "@id": "https://trykokos.com/#organization",
  "name": "Koko",
- "alternateName": "Koko screen-time app",
+ "alternateName": [
+  "Koko screen-time app",
+  "Try Koko",
+  "trykokos"
+ ],
  "url": "https://trykokos.com/",
  "logo": {
   "@type": "ImageObject",
@@ -592,7 +620,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h4l11 15h-4zM19 4.5l-5.8 6.3M5 19.5l5.8-6.3"/></svg><span>X</span></a>
     </nav>
     <nav class="legal" aria-label="පෞද්ගලිකත්වය සහ නීතිමය කරුණු"><!--legal--><a href="../privacy.html">පෞද්ගලිකත්ව ප්‍රතිපත්තිය</a><a href="../terms.html">භාවිත නියම</a><a href="../cookies.html">කුකීස් පිළිබඳ දැනුම්දීම</a><a href="../accessibility.html">ප්‍රවේශ්‍යතා ප්‍රකාශය</a><a href="../legal.html">යෙදුම්වල නීතිමය පිටු</a><!--/legal--></nav>
-    <small>කොකෝ · එපමණයි! අමතර ස්ක්‍රෝල් කිරීම අඩු කර, ජීවිතය විඳින්න. · නිර්මාණය කළේ <a href="../nicholas-phocas.html" style="color:inherit">නිකොලස් ෆෝකාස්</a> · <a href="contact.html" style="color:inherit">සම්බන්ධ වන්න</a></small>
+    <small>කොකෝ · අමතර ස්ක්‍රෝල් කිරීම අඩු කර, ජීවිතය විඳින්න. · <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> විසින් නිර්මාණය කරන ලදී · <a href="../guides/" style="color:inherit">මාර්ගෝපදේශ</a> · <a href="contact.html" style="color:inherit">සම්බන්ධ වන්න</a></small>
   </footer>
 </div>
 
