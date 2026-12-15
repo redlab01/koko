@@ -1,0 +1,7 @@
+# Koko's website (https://trykokos.com) is a static site with no accounts,
+# forms, or user data. If you find a security or privacy problem, please
+# tell us by email before disclosing it publicly. Thank you.
+Contact: mailto:hello@trykokos.com
+Expires: 2027-12-15T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://trykokos.com/.well-known/security.txt
