@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -603,6 +617,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>Koko · Mazāk ritināšanas, vairāk dzīves. · Izveidoja <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Ceļveži</a> · <a href="contact.html" style="color:inherit">Sazināties</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">Pievienojieties Koko beta testēšanai</h2>
+      <p>Izmēģiniet Koko savā Android tālrunī pirms citiem. Tas ir bez maksas, un mēs palīdzēsim soli pa solim.</p>
+      <button type="button" class="btn green" data-go="1"><span>Noklikšķiniet šeit, lai pievienotos</span></button>
+      <p class="help">Paredzēts Android tālruņiem, piemēram, Samsung vai Google Pixel. iPhone tālruņos nedarbojas.</p>
+      <button type="button" class="quiet" data-close>Nē, paldies</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">1. solis no 3</span>
+      <h2 tabindex="-1">Pievienoties grupai</h2>
+      <p data-not-phone hidden><strong>Visērtāk savā Android tālrunī: atveriet tajā trykokos.com.</strong></p>
+      <p>Nospiediet zaļo pogu. Lapā, kas atvērsies, nospiediet <strong>Pievienoties grupai</strong>. Pēc tam atgriezieties šeit.</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>Atvērt grupu</span></a>
+      <button type="button" class="btn" data-go="2"><span>Esmu grupā. Tālāk</span></button>
+      <p class="help">Neredzat “Pievienoties grupai”? Vispirms augšā nospiediet <strong>Pierakstīties</strong> ar to Google kontu, ko izmantojat tālrunī.</p>
+      <button type="button" class="quiet" data-close>Aizvērt</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">2. solis no 3</span>
+      <h2 tabindex="-1">Piekrist testēšanai</h2>
+      <p>Nospiediet zaļo pogu. Lapā, kas atvērsies, nospiediet <strong>Kļūt par testētāju</strong>. Pēc tam atgriezieties šeit.</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>Atvērt testēšanas lapu</span></a>
+      <button type="button" class="btn" data-go="3"><span>Piedalos testēšanā. Tālāk</span></button>
+      <p class="help">Vai redzams paziņojums, ka lietotne nav pieejama? Pagaidiet dažas minūtes un mēģiniet vēlreiz ar to pašu Google kontu, ko izmantojāt 1. solī.</p>
+      <button type="button" class="quiet" data-go="1">Atpakaļ</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">3. solis no 3</span>
+      <h2 tabindex="-1">Uzstādīt Koko tālrunī</h2>
+      <p>Nospiediet zaļo pogu. Atvērsies Play Store. Nospiediet <strong>Instalēt</strong>.</p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>Iegūt Koko</span></a>
+      <button type="button" class="btn" data-go="4"><span>Koko ir tālrunī. Pabeigt</span></button>
+      <p class="help">Nevarat atrast Koko? Pagaidiet dažas minūtes un nospiediet zaļo pogu vēlreiz.</p>
+      <button type="button" class="quiet" data-go="2">Atpakaļ</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">Paldies!</h2>
+      <p>Lūdzu, paturiet Koko savā tālrunī <strong>vismaz 14 dienas</strong>. Tas palīdz Koko nonākt Play Store ikvienam.</p>
+      <p>Kaut kas nesanāk vai vēlaties ko pastāstīt? Rakstiet uz <a href="mailto:hello@trykokos.com">hello@trykokos.com</a>.</p>
+      <button type="button" class="btn green" data-close><span>Gatavs</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -794,6 +858,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');

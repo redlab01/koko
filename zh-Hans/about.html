@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -624,6 +638,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>Koko · 减少滚动，更多生活。 · 由 <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> 制作 · <a href="../guides/" style="color:inherit">指南</a> · <a href="contact.html" style="color:inherit">联系方式</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">成为 Koko 的测试版体验者</h2>
+      <p>在大家之前抢先体验 Android 上的 Koko。它是免费的，Koko 会一步一步协助你。</p>
+      <button type="button" class="btn green" data-go="1"><span>点击这里加入</span></button>
+      <p class="help">适用于 Samsung 或 Google Pixel 等 Android 手机。iPhone 暂不支持。</p>
+      <button type="button" class="quiet" data-close>不用了</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">第 1 步，共 3 步</span>
+      <h2 tabindex="-1">加入群组</h2>
+      <p data-not-phone hidden><strong>在 Android 手机上操作最简单：直接在手机上打开 trykokos.com。</strong></p>
+      <p>点击绿色按钮。在打开的页面中，点击 <strong>加入群组</strong>。然后回到这里。</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>打开群组</span></a>
+      <button type="button" class="btn" data-go="2"><span>已加入，下一步</span></button>
+      <p class="help">看不到“加入群组”？请先点击顶部的 <strong>登录</strong>，并使用你在手机上登录的 Google 账号。</p>
+      <button type="button" class="quiet" data-close>关闭</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">第 2 步，共 3 步</span>
+      <h2 tabindex="-1">确认成为测试者</h2>
+      <p>点击绿色按钮。在打开的页面中，点击 <strong>成为测试者</strong>。然后回到这里。</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>打开测试页面</span></a>
+      <button type="button" class="btn" data-go="3"><span>已成为测试者，下一步</span></button>
+      <p class="help">提示应用不可用？请等几分钟再试一次，并确保使用的是第 1 步中的同一个 Google 账号。</p>
+      <button type="button" class="quiet" data-go="1">返回</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">第 3 步，共 3 步</span>
+      <h2 tabindex="-1">将 Koko 装到手机上</h2>
+      <p>点击绿色按钮。Play 商店将会打开，点击 <strong>安装</strong>。</p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>获取 Koko</span></a>
+      <button type="button" class="btn" data-go="4"><span>已安装 Koko，完成</span></button>
+      <p class="help">找不到 Koko？请等几分钟，然后再次点击绿色按钮。</p>
+      <button type="button" class="quiet" data-go="2">返回</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">谢谢你！</h2>
+      <p>请在手机上保留 Koko <strong>至少 14 天</strong>。这能帮助 Koko 顺利上架 Play 商店，让所有人都能使用。</p>
+      <p>遇到困难或有话想说？请发邮件至 <a href="mailto:hello@trykokos.com">hello@trykokos.com</a>。</p>
+      <button type="button" class="btn green" data-close><span>完成</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -815,6 +879,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');

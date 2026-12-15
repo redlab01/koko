@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -603,6 +617,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>कोको · कम स्क्रॉलिंग, ज़्यादा जीना। · <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> द्वारा निर्मित · <a href="../guides/" style="color:inherit">गाइड</a> · <a href="contact.html" style="color:inherit">संपर्क करें</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">कोको के बीटा टेस्टर बनें</h2>
+      <p>बाकी सभी से पहले अपने Android फ़ोन पर कोको आज़माएं। यह मुफ़्त है, और एक-एक करके आपकी मदद की जाएगी।</p>
+      <button type="button" class="btn green" data-go="1"><span>शामिल होने के लिए यहां क्लिक करें</span></button>
+      <p class="help">Samsung या Google Pixel जैसे Android फ़ोन के लिए। यह iPhone पर काम नहीं करता।</p>
+      <button type="button" class="quiet" data-close>नहीं, धन्यवाद</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">3 में से चरण 1</span>
+      <h2 tabindex="-1">ग्रुप में शामिल हों</h2>
+      <p data-not-phone hidden><strong>अपने Android फ़ोन पर यह सबसे आसान है: वहां trykokos.com खोलें।</strong></p>
+      <p>हरे रंग का बटन दबाएं। खुलने वाले पेज पर <strong>ग्रुप में शामिल हों</strong> दबाएं। फिर यहां वापस आएं।</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>ग्रुप खोलें</span></a>
+      <button type="button" class="btn" data-go="2"><span>शामिल हो चुके हैं। अगला</span></button>
+      <p class="help">"ग्रुप में शामिल हों" नहीं दिख रहा? सबसे पहले सबसे ऊपर <strong>साइन इन करें</strong> दबाएं, उसी Google खाते से जिसका उपयोग फ़ोन पर किया जाता है।</p>
+      <button type="button" class="quiet" data-close>बंद करें</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">3 में से चरण 2</span>
+      <h2 tabindex="-1">टेस्टिंग के लिए हां कहें</h2>
+      <p>हरे रंग का बटन दबाएं। खुलने वाले पेज पर <strong>टेस्टर बनें</strong> दबाएं। फिर यहां वापस आएं।</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>टेस्टर पेज खोलें</span></a>
+      <button type="button" class="btn" data-go="3"><span>टेस्टर बन चुके हैं। अगला</span></button>
+      <p class="help">क्या ऐप उपलब्ध न होने का संदेश आ रहा है? कुछ मिनट प्रतीक्षा करें और चरण 1 वाले उसी Google खाते के साथ दोबारा प्रयास करें।</p>
+      <button type="button" class="quiet" data-go="1">वापस जाएं</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">3 में से चरण 3</span>
+      <h2 tabindex="-1">अपने फ़ोन पर कोको लाएं</h2>
+      <p>हरे रंग का बटन दबाएं। Play Store खुल जाएगा। <strong>इंस्टॉल करें</strong> दबाएं।</p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>कोको प्राप्त करें</span></a>
+      <button type="button" class="btn" data-go="4"><span>कोको आ चुका है। समाप्त</span></button>
+      <p class="help">कोको नहीं मिल रहा? कुछ मिनट प्रतीक्षा करें और हरे रंग का बटन दोबारा दबाएं।</p>
+      <button type="button" class="quiet" data-go="2">वापस जाएं</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">धन्यवाद!</h2>
+      <p>कृपया कोको को अपने फ़ोन में <strong>कम से कम 14 दिनों</strong> तक रखें। इससे कोको को सभी के लिए Play Store पर लाने में मदद मिलती है।</p>
+      <p>कहीं अटक गए हैं, या कुछ बताना है? <a href="mailto:hello@trykokos.com">hello@trykokos.com</a> पर लिखें।</p>
+      <button type="button" class="btn green" data-close><span>हो गया</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -794,6 +858,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');

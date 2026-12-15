@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -640,6 +654,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>Koko · ไถจอน้อยลง ใช้ชีวิตได้มากขึ้น · สร้างโดย <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">สมัครเป็นผู้ทดสอบรุ่นเบต้าของ โคโค่</h2>
+      <p>ลองใช้ โคโค่ บนมือถือ Android ของคุณก่อนใคร ฟรี และเราจะช่วยคุณทีละขั้นตอน</p>
+      <button type="button" class="btn green" data-go="1"><span>คลิกที่นี่เพื่อเข้าร่วม</span></button>
+      <p class="help">สำหรับมือถือ Android เช่น Samsung หรือ Google Pixel ใช้งานบน iPhone ไม่ได้</p>
+      <button type="button" class="quiet" data-close>ไม่เป็นไร</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">ขั้นตอนที่ 1 จาก 3</span>
+      <h2 tabindex="-1">เข้าร่วมกลุ่ม</h2>
+      <p data-not-phone hidden><strong>วิธีที่ง่ายที่สุดคือทำบนมือถือ Android ของคุณ: เปิดเว็บไซต์ trykokos.com ที่นั่น</strong></p>
+      <p>กดปุ่มสีเขียว บนหน้าที่เปิดขึ้นมา ให้กด <strong>เข้าร่วมกลุ่ม</strong> แล้วกลับมาที่นี่</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>เปิดกลุ่ม</span></a>
+      <button type="button" class="btn" data-go="2"><span>เข้าร่วมแล้ว ถัดไป</span></button>
+      <p class="help">ไม่เห็นปุ่ม "เข้าร่วมกลุ่ม" ใช่ไหม? ให้กด <strong>ลงชื่อเข้าใช้</strong> ที่ด้านบนก่อน ด้วยบัญชี Google ที่คุณใช้บนมือถือ</p>
+      <button type="button" class="quiet" data-close>ปิด</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">ขั้นตอนที่ 2 จาก 3</span>
+      <h2 tabindex="-1">ยอมรับการทดสอบ</h2>
+      <p>กดปุ่มสีเขียว บนหน้าที่เปิดขึ้นมา ให้กด <strong>เป็นผู้ทดสอบ</strong> แล้วกลับมาที่นี่</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>เปิดหน้าผู้ทดสอบ</span></a>
+      <button type="button" class="btn" data-go="3"><span>เป็นผู้ทดสอบแล้ว ถัดไป</span></button>
+      <p class="help">ขึ้นว่าแอปไม่พร้อมใช้งานใช่ไหม? รอสักครู่แล้วลองใหม่อีกครั้ง โดยใช้บัญชี Google เดียวกับในขั้นตอนที่ 1</p>
+      <button type="button" class="quiet" data-go="1">ย้อนกลับ</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">ขั้นตอนที่ 3 จาก 3</span>
+      <h2 tabindex="-1">ติดตั้ง โคโค่ บนมือถือของคุณ</h2>
+      <p>กดปุ่มสีเขียว Play Store จะเปิดขึ้นมา ให้กด <strong>ติดตั้ง</strong></p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>รับ โคโค่</span></a>
+      <button type="button" class="btn" data-go="4"><span>มี โคโค่ แล้ว เสร็จสิ้น</span></button>
+      <p class="help">หา โคโค่ ไม่เจอใช่ไหม? รอสักครู่แล้วกดปุ่มสีเขียวอีกครั้ง</p>
+      <button type="button" class="quiet" data-go="2">ย้อนกลับ</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">ขอบคุณ!</h2>
+      <p>โปรดเก็บ โคโค่ ไว้บนมือถือของคุณ <strong>อย่างน้อย 14 วัน</strong> นั่นช่วยให้ โคโค่ ได้ลง Play Store สำหรับทุกคน</p>
+      <p>ติดปัญหาหรือมีอะไรอยากบอกเรา? เขียนหา <a href="mailto:hello@trykokos.com">hello@trykokos.com</a> ได้เลย</p>
+      <button type="button" class="btn green" data-close><span>เสร็จสิ้น</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -831,6 +895,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');

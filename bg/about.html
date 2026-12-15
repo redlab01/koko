@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -624,6 +638,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>Коко · По-малко безкрайно превъртане, повече живот. · Създадено от <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Contact</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">Станете бета тестер на Коко</h2>
+      <p>Изпробвайте Коко на своя телефон с Android преди всички останали. Безплатно е, а ние ще ви помогнем стъпка по стъпка.</p>
+      <button type="button" class="btn green" data-go="1"><span>Кликнете тук, за да се присъедините</span></button>
+      <p class="help">За телефони с Android, като Samsung или Google Pixel. Не работи на iPhone.</p>
+      <button type="button" class="quiet" data-close>Не, благодаря</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">Стъпка 1 от 3</span>
+      <h2 tabindex="-1">Присъединяване към групата</h2>
+      <p data-not-phone hidden><strong>Най-лесно е от вашия телефон с Android: отворете trykokos.com там.</strong></p>
+      <p>Натиснете зеления бутон. На страницата, която се отваря, натиснете <strong>Присъединяване към групата</strong>. След това се върнете тук.</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>Отваряне на групата</span></a>
+      <button type="button" class="btn" data-go="2"><span>Присъединих се. Напред</span></button>
+      <p class="help">Не виждате „Присъединяване към групата“? Първо натиснете <strong>Вход</strong> най-горе с Google профила, който използвате на телефона си.</p>
+      <button type="button" class="quiet" data-close>Затваряне</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">Стъпка 2 от 3</span>
+      <h2 tabindex="-1">Съгласете се с тестването</h2>
+      <p>Натиснете зеления бутон. На страницата, която се отваря, натиснете <strong>Станете тестер</strong>. След това се върнете тук.</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>Отваряне на страницата за тестери</span></a>
+      <button type="button" class="btn" data-go="3"><span>Аз съм тестер. Напред</span></button>
+      <p class="help">Пише ли, че приложението не е налично? Изчакайте няколко минути и опитайте отново със същия Google профил от стъпка 1.</p>
+      <button type="button" class="quiet" data-go="1">Назад</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">Стъпка 3 от 3</span>
+      <h2 tabindex="-1">Инсталиране на Коко на телефона</h2>
+      <p>Натиснете зеления бутон. Отваря се Play Store. Натиснете <strong>Инсталиране</strong>.</p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>Изтегляне на Коко</span></a>
+      <button type="button" class="btn" data-go="4"><span>Имам Коко. Готово</span></button>
+      <p class="help">Не намирате Коко? Изчакайте няколко минути и натиснете зеления бутон отново.</p>
+      <button type="button" class="quiet" data-go="2">Назад</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">Благодаря ви!</h2>
+      <p>Моля, задръжте Коко на телефона си за <strong>поне 14 дни</strong>. Това помага на Коко да влезе в Play Store за всички.</p>
+      <p>Затруднявате ли се, или имате нещо за споделяне? Пишете на <a href="mailto:hello@trykokos.com">hello@trykokos.com</a>.</p>
+      <button type="button" class="btn green" data-close><span>Готово</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -815,6 +879,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');

@@ -460,6 +460,20 @@ a { color: var(--line); text-underline-offset: 3px; }
 .scrollbar > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 @media (pointer: fine) { html.scrolly { scrollbar-width: none; } html.scrolly::-webkit-scrollbar { display: none; } }
 
+/* Become a tester: opens over the Mission page, one step at a time, with big words and one big button each */
+.join { border: 0; padding: 20px; margin: auto; background: none; color: var(--ink); width: min(520px, 100vw); max-width: none; max-height: 100dvh; overflow: auto; }
+.join::backdrop { background: #2e2430a6; }
+.join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
+.join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
+.join-box h2:focus { outline: none; }
+.join-box p + p { margin-top: 12px; }
+.join-box .chip { font-size: 1.15rem; margin-bottom: 12px; }
+.join-box .btn { display: flex; justify-content: center; text-align: center; width: 100%; min-height: 60px; font-size: 1.45rem; line-height: 1.15; margin-top: 20px; }
+.join-box .btn + .btn { margin-top: 16px; }
+.join-box .help { font-size: 1rem; color: var(--muted); margin-top: 16px; }
+.join-box .quiet { font: 600 1.05rem var(--body); color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 48px; padding: 8px 16px; margin-top: 12px; }
+
 /* Footer */
 footer { margin: 56px 0 40px; display: grid; gap: 18px; justify-items: center; text-align: center; }
 .social { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
@@ -624,6 +638,56 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <small>Koko · Weniger scrollen, mehr leben. · Gemacht von <a href="../nicholas-phocas.html" style="color:inherit">Nicholas Phocas</a> · <a href="../guides/" style="color:inherit">Guides</a> · <a href="contact.html" style="color:inherit">Kontakt</a></small>
   </footer>
 </div>
+
+<!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+<dialog class="join" id="join" aria-labelledby="join-title">
+  <div class="card join-box">
+    <div data-step="0">
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 id="join-title" tabindex="-1">Werde Betatester:in für Koko</h2>
+      <p>Probiere Koko vor allen anderen auf deinem Android-Telefon aus. Es ist kostenlos und wir helfen dir Schritt für Schritt.</p>
+      <button type="button" class="btn green" data-go="1"><span>Hier beitreten</span></button>
+      <p class="help">Für Android-Telefone wie Samsung oder Google Pixel. Auf dem iPhone funktioniert es nicht.</p>
+      <button type="button" class="quiet" data-close>Nein danke</button>
+    </div>
+    <div data-step="1" hidden>
+      <span class="chip">Schritt 1 von 3</span>
+      <h2 tabindex="-1">Der Gruppe beitreten</h2>
+      <p data-not-phone hidden><strong>Am einfachsten geht es auf deinem Android-Telefon: Öffne trykokos.com direkt dort.</strong></p>
+      <p>Tippe auf den grünen Button. Tippe auf der sich öffnenden Seite auf <strong>Gruppe beitreten</strong>. Komm danach hierher zurück.</p>
+      <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>Gruppe öffnen</span></a>
+      <button type="button" class="btn" data-go="2"><span>Ich bin beigetreten. Weiter</span></button>
+      <p class="help">Du siehst „Gruppe beitreten“ nicht? Tippe oben zuerst auf <strong>Anmelden</strong> und verwende das Google-Konto, das du auf deinem Telefon nutzt.</p>
+      <button type="button" class="quiet" data-close>Schließen</button>
+    </div>
+    <div data-step="2" hidden>
+      <span class="chip">Schritt 2 von 3</span>
+      <h2 tabindex="-1">Zum Testen anmelden</h2>
+      <p>Tippe auf den grünen Button. Tippe auf der sich öffnenden Seite auf <strong>Als Tester:in registrieren</strong>. Komm danach hierher zurück.</p>
+      <a class="btn green" href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener"><span>Testseite öffnen</span></a>
+      <button type="button" class="btn" data-go="3"><span>Ich bin Tester:in. Weiter</span></button>
+      <p class="help">Da steht, die App sei nicht verfügbar? Warte ein paar Minuten und versuche es noch einmal mit demselben Google-Konto wie in Schritt 1.</p>
+      <button type="button" class="quiet" data-go="1">Zurück</button>
+    </div>
+    <div data-step="3" hidden>
+      <span class="chip">Schritt 3 von 3</span>
+      <h2 tabindex="-1">Koko auf deinem Telefon installieren</h2>
+      <p>Tippe auf den grünen Button. Der Play Store öffnet sich. Tippe auf <strong>Installieren</strong>.</p>
+      <a class="btn green" href="https://play.google.com/store/apps/details?id=com.phocas.koko" target="_blank" rel="noopener"><span>Koko holen</span></a>
+      <button type="button" class="btn" data-go="4"><span>Ich habe Koko. Fertigstellen</span></button>
+      <p class="help">Du kannst Koko nicht finden? Warte ein paar Minuten und tippe noch einmal auf den grünen Button.</p>
+      <button type="button" class="quiet" data-go="2">Zurück</button>
+    </div>
+    <div data-step="4" hidden>
+      <img src="../koko.png" alt="" width="92" height="92">
+      <h2 tabindex="-1">Danke!</h2>
+      <p>Bitte behalte Koko <strong>mindestens 14 Tage</strong> auf deinem Telefon. Das hilft Koko dabei, in den Play Store für alle zu kommen.</p>
+      <p>Kommst du nicht weiter oder möchtest uns etwas sagen? Schreib an <a href="mailto:hello@trykokos.com">hello@trykokos.com</a>.</p>
+      <button type="button" class="btn green" data-close><span>Fertig</span></button>
+    </div>
+  </div>
+</dialog>
 
 <!-- The script's own words, translated with the page (tools/site_lang.py). share_*: the share picture's words
      (tools/make_media.py --share), not shown on the page. -->
@@ -815,6 +879,38 @@ function show(first) {
 }
 addEventListener('hashchange', () => show(false));
 show(true);
+
+// ---------- Become a tester: opens by itself on the Mission page ----------
+// Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
+// phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
+// of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
+const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
+function joinStep(n) {
+  joinSteps.forEach(s => { s.hidden = +s.dataset.step !== n; });
+  history.replaceState(null, '', n ? `#join-${n}` : location.pathname + location.search);
+  const title = joinSteps[n].querySelector('h2');
+  join.setAttribute('aria-label', title.textContent); join.removeAttribute('aria-labelledby');
+  join.scrollTop = 0;
+  title.focus({ preventScroll: true });
+}
+function fromKoko() {
+  if (!document.referrer) return false;
+  const from = new URL(document.referrer);
+  return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
+}
+join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
+join.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go) joinStep(+go.dataset.go);
+  else if (e.target.closest('[data-close]')) join.close();
+});
+join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
+if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
+  const step = stepInAddress();
+  join.showModal();
+  joinStep(step);
+}
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');
