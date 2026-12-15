@@ -45,6 +45,7 @@ These are Koko's own accounts, run by Niko. They are linked from every page of t
 - [How to limit YouTube Shorts and Instagram Reels (and keep the rest)](guides/limit-youtube-shorts-instagram-reels.html)
 - [A screen-time app that slows apps down instead of blocking them](guides/slow-down-apps-instead-of-blocking.html)
 - [A screen-time add-on for Firefox for Android and Orion on iPhone](guides/screen-time-firefox-android-orion-iphone.html)
+- [The guides in Arabic / أدلة كوكو بالعربية](guides/ar/)
 
 ## Pages
 
