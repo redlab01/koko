@@ -85,7 +85,8 @@ function pick() {
   }
   return 'en';
 }
-location.replace(`${pick()}/${FILE || PAGES[location.hash.slice(1)] || ''}`);
+const JOIN = /^#join-[1-4]$/.test(location.hash) ? location.hash : '';      // a step of joining the Android beta (the QR code)
+location.replace(`${pick()}/${FILE || PAGES[location.hash.slice(1)] || ''}${JOIN}`);
 </script>
 </head>
 <body>

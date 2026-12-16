@@ -307,6 +307,7 @@ a { color: var(--line); text-underline-offset: 3px; }
 .tagline { text-align: center; color: var(--onsky); margin: 0 0 20px; }
 .tagline h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
 .tagline h1 .what { display: block; font: 700 1rem/1.4 var(--body); color: var(--onsky-muted); margin-bottom: 6px; }
+.join-link { font-size: 1.45rem; padding: 12px 28px; margin: 18px 0 8px; }
 .tagline p { font-size: 1.1rem; color: var(--onsky-muted); max-width: 660px; margin: 8px auto 0; font-weight: 600; }
 
 .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 6px 0 36px; }
@@ -337,6 +338,7 @@ a { color: var(--line); text-underline-offset: 3px; }
 .quote { text-align: center; padding: 30px; --fill: var(--yellow); }
 .quote p { font: 400 clamp(1.6rem, 3.6vw, 2.2rem)/1.25 var(--hand); }
 .quote .by { font: 600 .95rem var(--body); color: var(--muted); margin-top: 10px; }
+.plus { display: inline-block; font: 700 .75rem/1.3 var(--body); padding: 1px 9px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--lilac); white-space: nowrap; }
 .note { font-size: .9rem; color: var(--muted); }
 .onsky { color: var(--onsky); text-align: center; }
 .onsky h2 { font-size: 2.3rem; }
@@ -469,6 +471,8 @@ a { color: var(--line); text-underline-offset: 3px; }
 .join::backdrop { background: #2e2430a6; }
 .join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
 .join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box .qr { width: 168px; margin: 12px auto 0; border: 2px solid var(--line); border-radius: 12px; }
+.join-box .qr + .help { margin: 6px 0 14px; }
 .join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
 .join-box h2:focus { outline: none; }
 .join-box p + p { margin-top: 12px; }
@@ -629,6 +633,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   <div class="tagline">
     <h1><span class="what">कोको, स्क्रिन-टाइम एप<span class="sr-only">:</span></span> कम स्क्रोलिङ, धेरै जीवन।</h1>
     <p>कोको तपाईंको ब्राउजर र एन्ड्रोइड फोनका लागि स्क्रिन-टाइम एप हो। इन्स्टाग्राम, TikTok वा YouTube Shorts लाई ब्लक गर्नुको सट्टा, यसले तपाईंको दैनिक समय सकिएपछि तिनीहरूलाई बिस्तारै ढिलो बनाउँछ।</p>
+    <a class="btn green join-link" href="#join-1">Android बेटामा सामेल हुनुहोस्</a>
   </div>
 
   <nav class="tabs" aria-label="पृष्ठहरू">
@@ -883,7 +888,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 </div>
 
 <!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
-     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page, and the
+     "Join the Android beta" buttons open it on any page. -->
 <dialog class="join" id="join" aria-labelledby="join-title">
   <div class="card join-box">
     <div data-step="0">
@@ -897,7 +903,12 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <div data-step="1" hidden>
       <span class="chip">३ मध्ये चरण १</span>
       <h2 tabindex="-1">समूहमा सामेल हुनुहोस्</h2>
-      <p data-not-phone hidden><strong>तपाईंको एन्ड्रोइड फोनमा यो सबैभन्दा सजिलो छ: त्यहाँ trykokos.com खोल्नुहोस्।</strong></p>
+      <div data-not-phone hidden>
+        <p><strong>तपाईंको एन्ड्रोइड फोनमा यो सबैभन्दा सजिलो छ: त्यहाँ trykokos.com खोल्नुहोस्।</strong></p>
+        <!-- The code holds https://trykokos.com/#join-1, which opens this step in the phone's own language -->
+        <img class="qr" src="../join-qr.svg" alt="तपाईंको फोनमा यी चरणहरू खोल्ने QR कोड" width="168" height="168">
+        <p class="help">वा यसलाई आफ्नो फोनको क्यामेराले स्क्यान गर्नुहोस्।</p>
+      </div>
       <p>हरियो बटन थिच्नुहोस्। खुल्ने पृष्ठमा <strong>समूहमा सामेल हुनुहोस्</strong> थिच्नुहोस्। त्यसपछि यहाँ फर्कनुहोस्।</p>
       <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>समूह खोल्नुहोस्</span></a>
       <button type="button" class="btn" data-go="2"><span>मैले जोइन गरें। अर्को</span></button>
@@ -926,8 +937,10 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
       <img src="../koko.png" alt="" width="92" height="92">
       <h2 tabindex="-1">धन्यवाद!</h2>
       <p>कृपया कोकोलाई आफ्नो फोनमा <strong> कम्तीमा १४ दिन</strong> सम्म राखिदिनुहोस्। यसले कोकोलाई सबैका लागि Play Store मा पुग्न मद्दत गर्छ।</p>
+      <p>काम भयो कि भएन, पक्का छैन? <a href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener">टेस्टर पृष्ठ</a> खोल्नुहोस्। त्यहाँ तपाईं टेस्टर हुनुहुन्छ भनेर देखिनुपर्छ। देखिएन भने, चरण १ मा फर्कनुहोस्।</p>
       <p>कहीँ अलमलिनुभयो, वा हामीलाई केही भन्नु छ? <a href="mailto:hello@trykokos.com">hello@trykokos.com</a> मा लेख्नुहोस्।</p>
       <button type="button" class="btn green" data-close><span>भयो</span></button>
+      <button type="button" class="quiet" data-go="1">चरण १ मा फर्कनुहोस्</button>
     </div>
   </div>
 </dialog>
@@ -1127,6 +1140,8 @@ show(true);
 // Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
 // phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
 // of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+// Nor is someone who reloads the page or comes back to it: the browser itself says so, so nothing needs storing.
+// The "Join the Android beta" buttons (links to #join-1) open the steps on any page, at any time.
 const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
 const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
 function joinStep(n) {
@@ -1142,6 +1157,12 @@ function fromKoko() {
   const from = new URL(document.referrer);
   return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
 }
+const seenBefore = () => ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+function openJoin(step) {
+  if (!join.open) join.showModal();
+  joinStep(step);
+}
+document.querySelectorAll('a[href="#join-1"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openJoin(1); }));
 join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
 join.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
@@ -1149,11 +1170,8 @@ join.addEventListener('click', e => {
   else if (e.target.closest('[data-close]')) join.close();
 });
 join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
-  const step = stepInAddress();
-  join.showModal();
-  joinStep(step);
-}
+const onMission = document.getElementById('mission') && !document.getElementById('mission').hidden;
+if (stepInAddress() || (onMission && !fromKoko() && !seenBefore())) openJoin(stepInAddress());
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');
@@ -1170,6 +1188,7 @@ document.querySelectorAll('[data-more]').forEach(btn => btn.addEventListener('cl
 
 // ---------- Download links: a store with no address yet shows "coming soon" ----------
 document.querySelectorAll('.store').forEach(a => {
+  if (a.getAttribute('href')?.startsWith('#')) return;                  // the join steps, on this page
   if (a.getAttribute('href')) { a.target = '_blank'; a.rel = 'noopener'; }
   else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.setAttribute('role', 'link'); }
 });

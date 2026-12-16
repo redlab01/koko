@@ -307,6 +307,7 @@ a { color: var(--line); text-underline-offset: 3px; }
 .tagline { text-align: center; color: var(--onsky); margin: 0 0 20px; }
 .tagline h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); }
 .tagline h1 .what { display: block; font: 700 1rem/1.4 var(--body); color: var(--onsky-muted); margin-bottom: 6px; }
+.join-link { font-size: 1.45rem; padding: 12px 28px; margin: 18px 0 8px; }
 .tagline p { font-size: 1.1rem; color: var(--onsky-muted); max-width: 660px; margin: 8px auto 0; font-weight: 600; }
 
 .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 6px 0 36px; }
@@ -337,6 +338,7 @@ a { color: var(--line); text-underline-offset: 3px; }
 .quote { text-align: center; padding: 30px; --fill: var(--yellow); }
 .quote p { font: 400 clamp(1.6rem, 3.6vw, 2.2rem)/1.25 var(--hand); }
 .quote .by { font: 600 .95rem var(--body); color: var(--muted); margin-top: 10px; }
+.plus { display: inline-block; font: 700 .75rem/1.3 var(--body); padding: 1px 9px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--lilac); white-space: nowrap; }
 .note { font-size: .9rem; color: var(--muted); }
 .onsky { color: var(--onsky); text-align: center; }
 .onsky h2 { font-size: 2.3rem; }
@@ -469,6 +471,8 @@ a { color: var(--line); text-underline-offset: 3px; }
 .join::backdrop { background: #2e2430a6; }
 .join-box { text-align: center; padding: 26px clamp(20px, 5vw, 36px) 24px; font-size: 1.15rem; line-height: 1.5; }
 .join-box img { width: 92px; height: auto; display: block; margin: 0 auto 10px; }
+.join-box .qr { width: 168px; margin: 12px auto 0; border: 2px solid var(--line); border-radius: 12px; }
+.join-box .qr + .help { margin: 6px 0 14px; }
 .join-box h2 { font-size: clamp(1.9rem, 7vw, 2.4rem); margin: 0 0 12px; }
 .join-box h2:focus { outline: none; }
 .join-box p + p { margin-top: 12px; }
@@ -541,6 +545,7 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   <div class="tagline">
     <h1><span class="what">තිර කාලය පාලනය කරන යෙදුම වන කොකෝ<span class="sr-only">:</span></span> එපමණයි! අමතර ස්ක්‍රෝල් කිරීම අඩු කර, ජීවිතය විඳින්න.</h1>
     <p>කොකෝ යනු ඔබේ බ්‍රවුසරය සහ ඇන්ඩ්‍රොයිඩ් දුරකථනය සඳහා වන තිර කාලය පාලනය කරන යෙදුමකි. Instagram, TikTok හෝ YouTube Shorts අවහිර කරනවා වෙනුවට, ඔබේ දවසේ කාලය අවසන් වූ පසු ඒවා ක්‍රමයෙන් සෙමින් ක්‍රියාත්මක කරයි.</p>
+    <a class="btn green join-link" href="#join-1">Android බීටා පරීක්ෂණයට එක් වන්න</a>
   </div>
 
   <nav class="tabs" aria-label="පිටු">
@@ -581,7 +586,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
           <p class="where">Android දුරකථන</p>
           <p>ඔබ තෝරා ගන්නා යෙදුම් සහ, ඔබ කැමති නම් Chrome සහ Samsung Internet හි ඒවායේ වෙබ් අඩවිත් මන්දගාමී කරයි.</p>
           <div class="get" aria-label="Android සඳහා කොකෝ බාගත කරන්න">
-            <a class="btn store" href="" aria-label="Google Play වෙතින් කොකෝ ලබා ගන්න">Google Play</a>
+            <!-- Koko for Android is in a closed test, so this opens the join steps (below), not the Play Store -->
+            <a class="btn store" href="#join-1">Android බීටා පරීක්ෂණයට එක් වන්න</a>
           </div>
           <button type="button" class="btn more-btn" data-more="more-android" aria-expanded="false" aria-controls="more-android"><span class="lbl">ක්‍රියා කරන ආකාරය ↓</span></button>
         </article>
@@ -630,13 +636,14 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
         <h2>ඔබේ දවසට ගැළපෙන පරිදි සකසා ඇත</h2>
         <p>කොකෝ යනු ඔබේ ජීවිතයේ සෑම මිනිත්තුවක්ම පාලනය කිරීමට අදහස් කරන ලද්දක් නොවේ.</p>
         <ul class="hopes five" style="margin-top:16px">
-          <li><b>විවේක සහ නිවාඩු දින</b>කොකෝ ස්වයංක්‍රීයව ක්‍රියා විරහිත වන වේලාවන් සහ දින සකසන්න.</li>
+          <li><b>විවේක සහ නිවාඩු දින</b>කොකෝ ස්වයංක්‍රීයව ක්‍රියා විරහිත වන වේලාවන් සහ දින සකසන්න. <span class="plus">Koko Plus</span></li>
           <li><b>සෑම උදෑසනකම අලුත් ආරම්භයක්</b>ඔබ තෝරා ගන්නා උදේ නැඟිටින වෙලාවට ඔබේ පැය නැවත ලැබේ.</li>
-          <li><b>කාලය බෙදාගන්න</b>මැද නැවතුමක් සමඟින්, ඔබේ පැය මිනිත්තු දහයේ සැසි ලෙස භාවිතා කරන්න.</li>
+          <li><b>කාලය බෙදාගන්න</b>මැද නැවතුමක් සමඟින්, ඔබේ පැය මිනිත්තු දහයේ සැසි ලෙස භාවිතා කරන්න. <span class="plus">Koko Plus</span></li>
           <li><b>අමතර ස්වල්පයක්</b>දවසකට 30 දක්වා වැඩිපුර මිනිත්තු 10, 15, 20 හෝ 30ක් ඔබට ලබා දෙන්න.</li>
           <li><b>කොකෝ තාවකාලිකව නවත්වන්න</b>පැයක් සඳහා, හෙට දක්වා, හෝ ඔබ එය නැවත ක්‍රියාත්මක කරන තුරු.</li>
         </ul>
-        <p class="note" style="margin-top:18px">අරමුණ පරිපූර්ණ වීම නොවේ. එය ඔබේ ජීවිතය සමඟ එකට ක්‍රියාත්මක වන දෙයකි.</p>
+        <p class="note" style="margin-top:18px">Android හි, Koko Plus ලෙස සලකුණු කළ කොටස් සඳහා Koko Plus අවශ්‍යයි. එය £2.99 ක විකල්ප එක් වරක් කරන මිලදී ගැනීමකි. ඔබේ බ්‍රවුසරයේ සියල්ල නොමිලේ.</p>
+        <p class="note" style="margin-top:10px">අරමුණ පරිපූර්ණ වීම නොවේ. එය ඔබේ ජීවිතය සමඟ එකට ක්‍රියාත්මක වන දෙයකි.</p>
       </div>
     </section>
   </main>
@@ -660,7 +667,8 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
 </div>
 
 <!-- Become a tester of Koko for Android (Google Play's closed test). The order matters: Google only lets people in the
-     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page. -->
+     group become testers, and only testers can see Koko in the Play Store. The script opens it on the Mission page, and the
+     "Join the Android beta" buttons open it on any page. -->
 <dialog class="join" id="join" aria-labelledby="join-title">
   <div class="card join-box">
     <div data-step="0">
@@ -674,7 +682,12 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <div data-step="1" hidden>
       <span class="chip">1 පියවර 3 කින්</span>
       <h2 tabindex="-1">සමූහයට සම්බන්ධ වන්න</h2>
-      <p data-not-phone hidden><strong>ඔබේ ඇන්ඩ්‍රොයිඩ් දුරකථනයෙන් එය කිරීම පහසුම වේ: trykokos.com එහි විවෘත කරන්න.</strong></p>
+      <div data-not-phone hidden>
+        <p><strong>ඔබේ ඇන්ඩ්‍රොයිඩ් දුරකථනයෙන් එය කිරීම පහසුම වේ: trykokos.com එහි විවෘත කරන්න.</strong></p>
+        <!-- The code holds https://trykokos.com/#join-1, which opens this step in the phone's own language -->
+        <img class="qr" src="../join-qr.svg" alt="මෙම පියවර ඔබේ දුරකථනයේ විවෘත කරන QR කේතය" width="168" height="168">
+        <p class="help">නැතහොත් ඔබේ දුරකථනයේ කැමරාවෙන් මෙය ස්කෑන් කරන්න.</p>
+      </div>
       <p>කොළ පාට බොත්තම ඔබන්න. විවෘත වන පිටුවේ, <strong>සමූහයට එක් වන්න</strong> ඔබන්න. පසුව මෙහි නැවත පැමිණෙන්න.</p>
       <a class="btn green" href="https://groups.google.com/g/koko-testers" target="_blank" rel="noopener"><span>සමූහය විවෘත කරන්න</span></a>
       <button type="button" class="btn" data-go="2"><span>මම සම්බන්ධ වුණා. ඊළඟ</span></button>
@@ -703,8 +716,10 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
       <img src="../koko.png" alt="" width="92" height="92">
       <h2 tabindex="-1">ස්තුතියි!</h2>
       <p>කරුණාකර කොකෝ <strong>අවම වශයෙන් දින 14 ක්වත්</strong> ඔබේ දුරකථනයේ තබාගන්න. සැමට Play Store වෙතින් කොකෝ ලබා ගැනීමට එය උදව් වේ.</p>
+      <p>එය සාර්ථකදැයි විශ්වාස නැද්ද? <a href="https://play.google.com/apps/testing/com.phocas.koko" target="_blank" rel="noopener">පරීක්ෂක පිටුව</a> විවෘත කරන්න. ඔබ පරීක්ෂකයෙකු බව එහි පෙන්විය යුතුය. එසේ නැත්නම්, 1 වන පියවරට ආපසු යන්න.</p>
       <p>සිරවී තිබේද, නැතහොත් අපට කිව යුත්තක් තිබේද? <a href="mailto:hello@trykokos.com">hello@trykokos.com</a> වෙත ලියන්න.</p>
       <button type="button" class="btn green" data-close><span>සිදු කර ඇත</span></button>
+      <button type="button" class="quiet" data-go="1">1 වන පියවරට ආපසු යන්න</button>
     </div>
   </div>
 </dialog>
@@ -904,6 +919,8 @@ show(true);
 // Nothing is stored on the visitor's device (the privacy policy says so). The step is kept in the address (#join-2), so a
 // phone that reloads this page while Google's page is open comes back to the same step. Someone coming back from another
 // of Koko's pages isn't asked again; the bare address (/) only sends people on to their language, so it doesn't count.
+// Nor is someone who reloads the page or comes back to it: the browser itself says so, so nothing needs storing.
+// The "Join the Android beta" buttons (links to #join-1) open the steps on any page, at any time.
 const join = document.getElementById('join'), joinSteps = [...join.querySelectorAll('[data-step]')];
 const stepInAddress = () => +(/^#join-([1-4])$/.exec(location.hash)?.[1] || 0);
 function joinStep(n) {
@@ -919,6 +936,12 @@ function fromKoko() {
   const from = new URL(document.referrer);
   return from.origin === location.origin && !['/', '/index.html'].includes(from.pathname);
 }
+const seenBefore = () => ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type);
+function openJoin(step) {
+  if (!join.open) join.showModal();
+  joinStep(step);
+}
+document.querySelectorAll('a[href="#join-1"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openJoin(1); }));
 join.querySelector('[data-not-phone]').hidden = /Android/i.test(navigator.userAgent);
 join.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
@@ -926,11 +949,8 @@ join.addEventListener('click', e => {
   else if (e.target.closest('[data-close]')) join.close();
 });
 join.addEventListener('close', () => history.replaceState(null, '', location.pathname + location.search));
-if (document.getElementById('mission') && !document.getElementById('mission').hidden && (stepInAddress() || !fromKoko())) {
-  const step = stepInAddress();
-  join.showModal();
-  joinStep(step);
-}
+const onMission = document.getElementById('mission') && !document.getElementById('mission').hidden;
+if (stepInAddress() || (onMission && !fromKoko() && !seenBefore())) openJoin(stepInAddress());
 
 // One film at a time: starting one pauses the others
 const films = document.querySelectorAll('.film video');
@@ -947,6 +967,7 @@ document.querySelectorAll('[data-more]').forEach(btn => btn.addEventListener('cl
 
 // ---------- Download links: a store with no address yet shows "coming soon" ----------
 document.querySelectorAll('.store').forEach(a => {
+  if (a.getAttribute('href')?.startsWith('#')) return;                  // the join steps, on this page
   if (a.getAttribute('href')) { a.target = '_blank'; a.rel = 'noopener'; }
   else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); a.setAttribute('role', 'link'); }
 });
