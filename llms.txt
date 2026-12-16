@@ -35,6 +35,7 @@ These are Koko's own accounts, run by Niko. They are linked from every page of t
 - LinkedIn: https://www.linkedin.com/company/trykoko/
 - Facebook: https://www.facebook.com/profile.php?id=61597487394627
 - X (Twitter): https://x.com/trykokos (@trykokos)
+- YouTube: https://www.youtube.com/@TryKOKOS (@TryKOKOS)
 - Chrome Web Store: https://chromewebstore.google.com/detail/koko/ndbgnibpgmljhcceednbnpkjpaellhco
 - Firefox Add-ons: https://addons.mozilla.org/firefox/addon/trykokos/
 - Email: hello@trykokos.com
