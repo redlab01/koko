@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Koko's blog. English only, written by hand: tools/legal.py --site copies it in as it is and lists it, with its pictures, in the sitemap. -->
+<title>How Koko does social media, and what we&#x27;re learning from what you like (and don&#x27;t) · Koko</title>
+<meta name="description" content="How Koko, the screen-time app, uses Instagram, YouTube, X (Twitter) and LinkedIn: short films, plain posts, and learning from what people like and don&#x27;t like.">
+<meta name="author" content="Nicholas Phocas">
+<link rel="canonical" href="https://trykokos.com/blog/how-koko-does-social-media.html">
+<link rel="alternate" type="application/rss+xml" title="Koko's blog" href="https://trykokos.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Koko">
+<meta property="og:title" content="How Koko does social media, and what we&#x27;re learning from what you like (and don&#x27;t) · Koko">
+<meta property="og:description" content="How Koko, the screen-time app, uses Instagram, YouTube, X (Twitter) and LinkedIn: short films, plain posts, and learning from what people like and don&#x27;t like.">
+<meta property="og:url" content="https://trykokos.com/blog/how-koko-does-social-media.html">
+<meta property="og:image" content="https://trykokos.com/blog/images/koko-on-social-media.jpg">
+<meta property="og:image:alt" content="Koko on social media: it doesn&#x27;t block you, it slows you down">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@trykokos">
+<meta name="twitter:image" content="https://trykokos.com/blog/images/koko-on-social-media.jpg">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "How Koko does social media, and what we're learning from what you like (and don't)",
+   "description": "How Koko, the screen-time app, uses Instagram, YouTube, X (Twitter) and LinkedIn: short films, plain posts, and learning from what people like and don't like.",
+   "url": "https://trykokos.com/blog/how-koko-does-social-media.html",
+   "mainEntityOfPage": "https://trykokos.com/blog/how-koko-does-social-media.html",
+   "datePublished": "2026-12-23",
+   "dateModified": "2026-12-23",
+   "inLanguage": "en",
+   "image": "https://trykokos.com/blog/images/koko-on-social-media.jpg",
+   "author": {
+    "@type": "Person",
+    "@id": "https://trykokos.com/#founder",
+    "name": "Nicholas Phocas",
+    "alternateName": "Niko",
+    "url": "https://trykokos.com/nicholas-phocas.html",
+    "sameAs": [
+     "https://www.linkedin.com/in/nicholas-p-1150621b3/",
+     "https://www.imdb.com/name/nm7632992/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://trykokos.com/#organization"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://trykokos.com/blog/#blog",
+    "name": "Koko's blog",
+    "url": "https://trykokos.com/blog/"
+   },
+   "about": {
+    "@type": "SoftwareApplication",
+    "name": "Koko",
+    "url": "https://trykokos.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Koko",
+     "item": "https://trykokos.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://trykokos.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How we do social media",
+     "item": "https://trykokos.com/blog/how-koko-does-social-media.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+figure { margin: 18px 0; }
+figure img { display: block; width: 100%; height: auto; border: 2.5px solid var(--line); border-radius: 18px; box-shadow: 4px 4px 0 var(--line); background: #fff; }
+figure img[src$=".svg"] { width: 168px; padding: 8px; }
+figcaption { margin-top: 8px; font-size: .92rem; color: var(--muted); }
+.films { display: flex; flex-wrap: wrap; gap: 16px; }
+.film { margin: 8px 0; flex: 0 1 220px; }
+.film video { display: block; width: 100%; height: auto; border: 2.5px solid var(--line); border-radius: 18px; box-shadow: 4px 4px 0 var(--line); background: #f7ecd5; }
+.byline { font-size: .92rem; color: var(--muted); font-weight: 600; margin-top: 4px; }
+.author { display: flex; gap: 14px; align-items: center; margin-top: 30px; padding-top: 16px; border-top: 2px dashed #5c403340; font-size: .95rem; }
+.author img { width: 56px; height: 56px; border-radius: 50%; flex: none; }
+.get { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 6px; }
+.btn { font: 400 19px var(--hand); color: var(--ink); background: var(--green); border: 2px solid var(--line); border-radius: 999px; padding: 6px 16px; box-shadow: 3px 3px 0 var(--line); text-decoration: none; }
+.links, .dates { line-height: 1.9; }
+.posts { list-style: none; padding: 0; display: grid; gap: 22px; }
+.posts li { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; }
+.posts img { width: 100%; height: 125px; object-fit: cover; object-position: left center; border: 2px solid var(--line); border-radius: 14px; box-shadow: 3px 3px 0 var(--line); }
+.posts h2 { margin: 0 0 4px; font-size: 25px; }
+.posts p { margin: 4px 0; }
+.posts time { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.more { margin-top: 26px; padding-top: 12px; border-top: 2px dashed #5c403340; font-size: .95rem; }
+@media (max-width: 560px) { .posts li { grid-template-columns: 1fr; } .posts img { height: auto; aspect-ratio: 16 / 9; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="../index.html"><img src="../favicon.png" alt="" width="44" height="44"> Koko</a>
+<a class="back" href="./">Koko's blog</a></header>
+<main>
+<article>
+<h1>How Koko does social media, and what we&#x27;re learning from what you like (and don&#x27;t)</h1>
+<p class="byline"><time datetime="2026-12-23">23 December 2026</time> · by <a href="../nicholas-phocas.html" rel="author">Nicholas Phocas</a></p>
+<p>Koko is an app that slows down endless feeds. So it's a little odd that Koko is on Instagram, YouTube, X (Twitter), LinkedIn and Facebook. But that's where the people who scroll too much are, me included. Here's how we do it, and how we learn from you.</p>
+<figure><img src="images/koko-on-social-media.jpg" alt="Koko on social media: it doesn&#x27;t block you, it slows you down" width="1200" height="627" loading="lazy" decoding="async"></figure>
+
+<h2>What we post</h2>
+<ul>
+<li><strong>Short films</strong>, under 20 seconds and upright for phones, on <a href="https://www.instagram.com/trykokos/">Instagram</a> and <a href="https://www.youtube.com/@TryKOKOS">YouTube</a>. Some are made in German, Spanish, French and Italian too, because Koko speaks 50 languages.</li>
+<li><strong>Short news</strong> on <a href="https://x.com/trykokos">X (Twitter)</a>: what's new, what's fixed, questions for you.</li>
+<li><strong>The story of building Koko</strong> on <a href="https://www.linkedin.com/company/trykoko/">LinkedIn</a>: the research behind slowing down instead of blocking, and what it's like making an app on your own.</li>
+</ul>
+<div class="films">
+<figure class="film"><video controls preload="none" playsinline width="270" height="480" poster="../videos/koko-times-up.jpg" aria-label="Time&#x27;s up"><source src="../videos/koko-times-up.mp4" type="video/mp4"></video><figcaption>Time's up</figcaption></figure>
+<figure class="film"><video controls preload="none" playsinline width="270" height="480" poster="../videos/koko-stop-deleting-instagram.jpg" aria-label="Stop deleting Instagram"><source src="../videos/koko-stop-deleting-instagram.mp4" type="video/mp4"></video><figcaption>Stop deleting Instagram</figcaption></figure>
+</div>
+
+<h2>How we learn from you</h2>
+<p>We treat every post as a small test. We look at:</p>
+<ul>
+<li><strong>Do people watch to the end, or swipe past?</strong> A film people skip in the first second isn't working, however much we like it.</li>
+<li><strong>What people say.</strong> I read every comment and message. Questions show us what the website doesn't explain well yet.</li>
+<li><strong>What people share and save.</strong> That tells us what was useful, not just what was seen.</li>
+<li><strong>What people don't like.</strong> Posts that feel like an advert, or that make people feel bad about their phone, get scrolled past. Being told off doesn't help anyone scroll less; a laugh and a small nudge do.</li>
+</ul>
+<p>Then we make more of what works and stop what doesn't. The same goes for Koko itself: testers tell us what's confusing, and we change it.</p>
+
+<h2>What we won't do</h2>
+<p>We won't try to keep you scrolling. No endless posting for the sake of it, and no tricks to keep you in the feed. If a Koko film reminds you to close the app, that's a good result for us.</p>
+<p>Tell us what you'd like to see, or what you'd rather we stopped: <a href="mailto:hello@trykokos.com">hello@trykokos.com</a>, or a comment on any of our posts.</p>
+<aside class="author"><img src="../koko.png" alt="Koko, drawn from Nicholas Phocas's own face" width="56" height="56">
+<p>Written by <a href="../nicholas-phocas.html" rel="author">Nicholas Phocas</a> (Niko), founder of Koko, the screen-time app at <a href="../">trykokos.com</a>. Koko is on <a href="https://x.com/trykokos">X</a>, <a href="https://www.linkedin.com/company/trykoko/">LinkedIn</a>, <a href="https://www.instagram.com/trykokos/">Instagram</a> and <a href="https://www.youtube.com/@TryKOKOS">YouTube</a>.</p></aside>
+</article>
+<p class="more">Older: <a href="koko-on-youtube.html">Koko on YouTube</a> · Newer: <a href="welcome-to-kokos-blog.html">Koko has a blog</a> · <a href="./">All posts</a> · <a href="../en/">What is Koko?</a></p>
+</main>
+</body>
+</html>
