@@ -788,8 +788,9 @@ const PALETTES = {
   dusk:     { sky1: '#efa184', sky2: '#f8c99f', b: ['#e98a78b3', '#c98ab2a0', '#f3ae78a0', '#b789b6a0', '#e5a07cb3'], light: 0, stars: 0.1 },
   twilight: { sky1: '#5f5592', sky2: '#bd879f', b: ['#7a68a6b3', '#c27e9aa0', '#6c68a0a0', '#a6779ca0', '#545f8ab3'], light: 1, stars: 0.65 },
 };
-// Christmas, by the visitor's own calendar: 1 December to 6 January. It comes and goes by itself every year.
-const today = new Date(), xmas = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+// Christmas: 1 December until midnight at the end of Christmas Day in New York (UTC-5 in December), at the same moment
+// for every visitor. It comes and goes by itself every year; a page left open changes back when it's next opened.
+const newYork = new Date(Date.now() - 5 * 3600_000), xmas = newYork.getUTCMonth() === 11 && newYork.getUTCDate() <= 25;
 if (xmas) {                                                 // the daytime sky turns from cream to a pale winter blue
   const frost = ['#c3dcebb3', '#e6eef6a0', '#cfe3ef99', '#dfe6f499', '#d3e7f1b3'];
   Object.assign(PALETTES.morning, { sky1: '#dbe8f0', sky2: '#f6f1ea', b: frost });
