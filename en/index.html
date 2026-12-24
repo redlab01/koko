@@ -433,6 +433,26 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
   .tabs .btn { font-size: 1.2rem; padding: 10px 18px; }
   .tabs { gap: 12px; }
 }
+
+/* ---------- Christmas: snow falling, snow on the ground and Koko's hat (the script adds "xmas" in season) ---------- */
+.snow, .ground { display: none; }
+.xmas .snow { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: calc(1 - .5 * var(--stars)); }   /* softer at night, behind light words */
+/* The ground lies in front of the page, so words slide behind the snow and never have to be read on top of it */
+.xmas .ground { display: block; position: fixed; left: 0; bottom: 0; width: 100%; height: clamp(52px, 9vh, 84px); z-index: 20; pointer-events: none; overflow: visible; }
+.ground path { fill: #fff; stroke: var(--line); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.xmas { scroll-padding-bottom: 100px; }
+.xmas footer { margin-bottom: calc(clamp(52px, 9vh, 84px) + 28px); }
+.hat { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hat path, .hat rect, .hat circle { stroke: var(--line); stroke-width: 40; stroke-linejoin: round; }
+/* Koko and the hat bob and grow together */
+.xmas .koko .spin { position: relative; animation: bob 4.5s ease-in-out infinite; transition: scale .2s, rotate .2s; }
+.xmas .koko img { animation: none; }
+.xmas .koko button:hover img, .xmas .koko button:active img { transform: none; }
+.xmas .koko button:hover .spin { scale: 1.04; rotate: -2deg; }
+.xmas .koko button:active .spin { scale: .96; rotate: 0deg; }
+.hatted { position: relative; display: block; width: 92px; margin: 22px auto 10px; }
+.join-box .hatted img { margin: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
@@ -535,7 +555,9 @@ footer small { color: var(--onsky-muted); font-weight: 600; }
     <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="7"/></filter></svg>
   <div class="sky-wash"></div>
   <svg class="sky-stars"></svg>
+  <canvas class="snow"></canvas>
 </div>
+<svg class="ground" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M-10 34C120 2 250 8 400 34S690 66 820 42S960 18 1010 30V130H-10Z"/></svg>
 
 <div class="scrollbar" id="scrollbar" aria-hidden="true"><svg></svg></div>
 
@@ -894,6 +916,13 @@ const PALETTES = {
   dusk:     { sky1: '#efa184', sky2: '#f8c99f', b: ['#e98a78b3', '#c98ab2a0', '#f3ae78a0', '#b789b6a0', '#e5a07cb3'], light: 0, stars: 0.1 },
   twilight: { sky1: '#5f5592', sky2: '#bd879f', b: ['#7a68a6b3', '#c27e9aa0', '#6c68a0a0', '#a6779ca0', '#545f8ab3'], light: 1, stars: 0.65 },
 };
+// Christmas, by the visitor's own calendar: 1 December to 6 January. It comes and goes by itself every year.
+const today = new Date(), xmas = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+if (xmas) {                                                 // the daytime sky turns from cream to a pale winter blue
+  const frost = ['#c3dcebb3', '#e6eef6a0', '#cfe3ef99', '#dfe6f499', '#d3e7f1b3'];
+  Object.assign(PALETTES.morning, { sky1: '#dbe8f0', sky2: '#f6f1ea', b: frost });
+  Object.assign(PALETTES.day, { sky1: '#d3e5ef', sky2: '#f3f7fa', b: frost });
+}
 const KEYS = [[0, 'night'], [4.5, 'night'], [6, 'dawn'], [8, 'morning'], [11, 'day'], [16.5, 'day'], [18.8, 'dusk'], [20, 'twilight'], [21.5, 'night'], [24, 'night']];
 const rgba = s => { const n = s.slice(1); return [0, 2, 4, 6].map(i => i < n.length ? parseInt(n.slice(i, i + 2), 16) : 255); };
 const mix = (a, b, t) => { const A = rgba(a), B = rgba(b), c = A.map((x, i) => x + (B[i] - x) * t); return `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${(c[3] / 255).toFixed(3)})`; };
@@ -930,6 +959,48 @@ setInterval(paintSky, 60_000);
 const starSvg = document.querySelector('.sky-stars');
 drawStars(starSvg);
 addEventListener('resize', () => drawStars(starSvg));
+
+// ---------- Christmas: Koko's hat and the falling snow ----------
+if (xmas) {
+  document.documentElement.classList.add('xmas');
+  // Drawn on koko.png's own 1024 x 1024 grid, so it fits at any size
+  const HAT = `<svg class="hat" viewBox="0 0 1024 1024" aria-hidden="true"><g transform="rotate(8 540 250)">
+    <path fill="#d8372f" d="M205 250C250 60 420 -170 650 -165C800 -160 890 -100 905 -5C840 -40 775 -30 765 20C770 100 835 170 850 250Z"/>
+    <rect fill="#fff" x="160" y="190" width="745" height="140" rx="70"/><circle fill="#fff" cx="900" cy="5" r="78"/></g></svg>`;
+  document.querySelector('.koko .spin').insertAdjacentHTML('beforeend', HAT);
+  document.querySelectorAll('.join-box img:not(.qr)').forEach(img => {
+    const wrap = document.createElement('span'); wrap.className = 'hatted';
+    img.replaceWith(wrap); wrap.append(img); wrap.insertAdjacentHTML('beforeend', HAT);
+  });
+
+  const snow = document.querySelector('.snow'), pen = snow.getContext('2d');
+  let W = 0, H = 0, flakes = [], last = 0;
+  const flake = () => { const near = Math.random();         // near flakes are bigger and fall faster
+    return { x: Math.random(), y: Math.random(), r: 2 + near * 4.5, fall: 16 + near * 34, sway: rand(6, 20), turn: rand(0, 6.28), pace: rand(.3, .9) }; };
+  function paintSnow(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    pen.clearRect(0, 0, W, H);
+    pen.fillStyle = '#fff'; pen.strokeStyle = 'rgba(92,64,51,.32)'; pen.lineWidth = 1;
+    for (const f of flakes) {
+      f.y += f.fall * dt / H; f.turn += f.pace * dt;
+      if (f.y * H > H + 10) { f.y = -10 / H; f.x = Math.random(); }
+      pen.beginPath(); pen.arc(f.x * W + Math.sin(f.turn) * f.sway, f.y * H, f.r, 0, 6.2832); pen.fill(); pen.stroke();
+    }
+    if (!reduced) requestAnimationFrame(paintSnow);         // the browser pauses this while the tab is hidden
+  }
+  function sizeSnow() {
+    const sharp = Math.min(2, devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    snow.width = W * sharp; snow.height = H * sharp; pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+    const n = Math.round(Math.min(110, Math.max(35, W * H / 11000)));
+    while (flakes.length < n) flakes.push(flake());
+    flakes.length = n;
+    if (reduced) paintSnow(0);                              // still snow for anyone who prefers less movement
+  }
+  sizeSnow();
+  addEventListener('resize', sizeSnow);
+  if (!reduced) requestAnimationFrame(paintSnow);
+}
 
 // ---------- Welcomes drifting in and out like clouds ----------
 const field = document.getElementById('welcomes');
